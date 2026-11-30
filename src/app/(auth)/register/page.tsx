@@ -60,11 +60,11 @@ export default function RegisterPage() {
   return (
     <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
       <h1 className="text-xl font-semibold tracking-tight">Create account</h1>
-      <p className="mt-1 text-sm text-muted-foreground">
-        {firebaseReady
-          ? "Accounts are created with Firebase Authentication."
-          : "Firebase client env missing — using local demo auth."}
-      </p>
+      {!firebaseReady ? (
+        <p className="mt-1 text-sm text-muted-foreground">
+          Firebase client env missing — using local demo auth.
+        </p>
+      ) : null}
 
       <form onSubmit={onSubmit} className="mt-6 space-y-4">
         <div className="space-y-2">

@@ -49,10 +49,6 @@ export function LandingPage() {
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl md:text-[2.75rem] md:leading-[1.1]">
             Make smarter options trading decisions.
           </h1>
-          <p className="mt-3 max-w-md text-sm text-muted-foreground sm:text-base">
-            Track stocks, surface CALL and PUT setups, and read the market in
-            plain English.
-          </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <Button render={<Link href="/register" />}>
               Get Started Free
