@@ -6,14 +6,17 @@ const assessmentConfig = {
   CALL: {
     label: "CALL",
     icon: ArrowUpRight,
+    className: "border-bullish/30 bg-bullish/15 text-bullish",
   },
   PUT: {
     label: "PUT",
     icon: ArrowDownRight,
+    className: "border-bearish/30 bg-bearish/15 text-bearish",
   },
   WAIT: {
     label: "WAIT",
     icon: PauseCircle,
+    className: "border-caution/30 bg-caution/15 text-caution",
   },
 } as const;
 
@@ -39,9 +42,9 @@ export function AssessmentBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded border border-border bg-background font-medium tracking-wide text-foreground",
+        "inline-flex items-center gap-1 rounded border font-medium tracking-wide",
         size === "sm" ? "px-1.5 py-0.5 text-[10px]" : "px-2 py-0.5 text-xs",
-        assessment === "WAIT" && "text-muted-foreground",
+        config.className,
         className,
       )}
     >

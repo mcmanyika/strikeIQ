@@ -73,14 +73,15 @@ export function ChatWidget() {
         },
       ]);
     } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Chat request failed.";
       setMessages((prev) => [
         ...prev,
         {
           role: "assistant",
-          content:
-            error instanceof Error
-              ? `I couldn’t answer that just now: ${error.message}`
-              : "I couldn’t answer that just now.",
+          content: message.includes("OPENAI") || message.includes("OpenAI")
+            ? message
+            : `I couldn’t answer that just now: ${message}`,
         },
       ]);
     } finally {

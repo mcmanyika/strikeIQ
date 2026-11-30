@@ -1,8 +1,31 @@
+import { Suspense } from "react";
 import { OptionsFinder } from "@/components/options/options-finder";
 import { PnLCalculator } from "@/components/options/pnl-calculator";
+import { Skeleton } from "@/components/ui/skeleton";
 import type { OptionType } from "@/types";
 
-export default async function OptionsPage({
+export default function OptionsPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ symbol: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto w-full max-w-3xl space-y-3">
+          <Skeleton className="h-16 w-full rounded-lg" />
+          <Skeleton className="h-48 w-full rounded-lg" />
+        </div>
+      }
+    >
+      <OptionsPageContent params={params} searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function OptionsPageContent({
   params,
   searchParams,
 }: {
@@ -19,7 +42,7 @@ export default async function OptionsPage({
     typeof sp.premium === "string" ? Number(sp.premium) : undefined;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <OptionsFinder symbol={symbol} initialType={type} />
       {showCalc ? (
         <PnLCalculator

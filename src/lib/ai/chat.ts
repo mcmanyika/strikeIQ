@@ -72,22 +72,49 @@ export async function generateChatReply(input: {
     ? `\nThe user is currently focused on symbol ${input.symbol.toUpperCase()}. Do not invent its price.`
     : "";
 
-  const completion = await client.chat.completions.create({
-    model: process.env.OPENAI_MODEL ?? "gpt-4o-mini",
-    temperature: 0.3,
-    messages: [
-      { role: "system", content: SYSTEM_PROMPT + context },
-      ...input.messages.map((m) => ({
-        role: m.role,
-        content: m.content,
-      })),
-    ],
-  });
+  try {
+    const completion = await client.chat.completions.create({
+      model: process.env.OPENAI_MODEL ?? "gpt-4o-mini",
+      temperature: 0.3,
+      messages: [
+        { role: "system", content: SYSTEM_PROMPT + context },
+        ...input.messages.map((m) => ({
+          role: m.role,
+          content: m.content,
+        })),
+      ],
+    });
 
-  const reply = completion.choices[0]?.message?.content?.trim();
-  if (!reply) {
-    throw new Error("Chat model returned an empty response.");
+    const reply = completion.choices[0]?.message?.content?.trim();
+    if (!reply) {
+      throw new Error("Chat model returned an empty response.");
+    }
+
+    return { reply, isDemo: false };
+  } catch (error) {
+    throw new Error(sanitizeOpenAiError(error));
+  }
+}
+
+function sanitizeOpenAiError(error: unknown): string {
+  if (!error || typeof error !== "object") {
+    return "Chat request failed.";
   }
 
-  return { reply, isDemo: false };
+  const status =
+    "status" in error && typeof error.status === "number"
+      ? error.status
+      : undefined;
+
+  if (status === 401) {
+    return "OpenAI rejected OPENAI_API_KEY (401). Paste a valid key into .env.local and restart the Next.js server.";
+  }
+  if (status === 429) {
+    return "OpenAI rate limit or quota exceeded. Try again shortly.";
+  }
+  if (status === 404) {
+    return "OpenAI model not found. Check OPENAI_MODEL in .env.local.";
+  }
+
+  return "Chat request failed. Check OPENAI_API_KEY and server logs.";
 }

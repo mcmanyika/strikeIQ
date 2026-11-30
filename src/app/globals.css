@@ -73,10 +73,10 @@
   --input: #e5e5e5;
   --ring: #a3a3a3;
   --surface: #ffffff;
-  --bullish: #171717;
-  --bearish: #525252;
-  --caution: #737373;
-  --neutral-signal: #737373;
+  --bullish: #15803d;
+  --bearish: #b91c1c;
+  --caution: #a16207;
+  --neutral-signal: #a16207;
   --chart-1: #171717;
   --chart-2: #525252;
   --chart-3: #737373;
@@ -113,10 +113,10 @@
   --input: rgb(255 255 255 / 12%);
   --ring: #525252;
   --surface: #111111;
-  --bullish: #f5f5f5;
-  --bearish: #a3a3a3;
-  --caution: #a3a3a3;
-  --neutral-signal: #a3a3a3;
+  --bullish: #4ade80;
+  --bearish: #f87171;
+  --caution: #fbbf24;
+  --neutral-signal: #fbbf24;
   --chart-1: #f5f5f5;
   --chart-2: #d4d4d4;
   --chart-3: #a3a3a3;
@@ -171,13 +171,22 @@
     color: var(--caution);
   }
   .bg-bullish\/15 {
-    background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
+    background-color: color-mix(in oklab, var(--bullish) 15%, transparent);
   }
   .bg-bearish\/15 {
-    background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
+    background-color: color-mix(in oklab, var(--bearish) 15%, transparent);
   }
   .bg-caution\/15 {
-    background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
+    background-color: color-mix(in oklab, var(--caution) 15%, transparent);
+  }
+  .border-bullish\/30 {
+    border-color: color-mix(in oklab, var(--bullish) 30%, transparent);
+  }
+  .border-bearish\/30 {
+    border-color: color-mix(in oklab, var(--bearish) 30%, transparent);
+  }
+  .border-caution\/30 {
+    border-color: color-mix(in oklab, var(--caution) 30%, transparent);
   }
   .touch-target {
     min-height: 40px;

@@ -26,14 +26,17 @@ export function MarketStatusPill({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded border border-border px-2 py-0.5 text-[11px] font-medium text-muted-foreground",
+        "inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-[11px] font-medium",
+        isOpen
+          ? "border-bullish/30 bg-bullish/15 text-bullish"
+          : "border-border text-muted-foreground",
         className,
       )}
     >
       <span
         className={cn(
           "size-1.5 rounded-full",
-          isOpen ? "bg-foreground" : "bg-muted-foreground/50",
+          isOpen ? "bg-bullish" : "bg-muted-foreground/50",
         )}
       />
       {formatMarketStatus(status)}
