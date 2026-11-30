@@ -1,9 +1,9 @@
 import { getDataMode, getMarketProvider } from "@/lib/providers/registry";
 import { getDemoAssessment, getDemoQuote } from "@/lib/demo/stocks";
-import { assessFromMarket } from "@/lib/signal-engine/from-market";
+import { assessFromQuote } from "@/lib/signal-engine/from-market";
 import { jsonError, symbolParamSchema } from "@/lib/validation/api";
 
-/** Lightweight assessment without OpenAI — safe for watchlist cards. */
+/** Lightweight quote + assessment (no bars, no OpenAI) for fast first paint. */
 export async function GET(request: Request) {
   const symbolRaw = new URL(request.url).searchParams.get("symbol") ?? "";
   const parsed = symbolParamSchema.safeParse(symbolRaw);
@@ -21,8 +21,7 @@ export async function GET(request: Request) {
     const market = getMarketProvider();
     const quote = await market.getQuote(symbol);
     if (!quote) return jsonError("Quote not found", 404);
-    const bars = await market.getBars(symbol, "1M");
-    const assessment = assessFromMarket(quote, bars);
+    const assessment = assessFromQuote(quote);
     return Response.json({ quote, assessment, mode: "live" });
   } catch (error) {
     return jsonError(

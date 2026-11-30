@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import {
   MarketingFooter,
@@ -9,6 +6,7 @@ import {
 } from "@/components/marketing/marketing-shell";
 import { AssessmentBadge } from "@/components/signals/assessment-badge";
 import { Button } from "@/components/ui/button";
+import { SignedText } from "@/components/shared/signed-text";
 import { formatCurrency, formatPercent } from "@/lib/utils/format";
 
 const previewRows = [
@@ -44,12 +42,7 @@ export function LandingPage() {
       <MarketingHeader />
 
       <section className="mx-auto w-full max-w-5xl px-4 pt-8 pb-8 md:pt-12 md:pb-10">
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35 }}
-          className="max-w-xl"
-        >
+        <div className="max-w-xl animate-in fade-in slide-in-from-bottom-2 duration-300">
           <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
             StrikeIQ
           </p>
@@ -69,14 +62,9 @@ export function LandingPage() {
               Explore Demo
             </Button>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.08 }}
-          className="mt-10 overflow-hidden rounded-lg border border-border bg-card"
-        >
+        <div className="mt-10 overflow-hidden rounded-lg border border-border bg-card animate-in fade-in slide-in-from-bottom-2 duration-300">
           <div className="flex items-center justify-between border-b border-border px-3 py-2">
             <p className="text-xs text-muted-foreground">Watchlist</p>
             <p className="text-[11px] text-muted-foreground">Demo</p>
@@ -105,16 +93,16 @@ export function LandingPage() {
                     <span className="font-semibold">
                       {formatCurrency(row.price)}
                     </span>
-                    <span className="ml-1.5 text-xs text-muted-foreground">
+                    <SignedText value={row.change} className="ml-1.5 text-xs">
                       {formatPercent(row.change)}
-                    </span>
+                    </SignedText>
                   </p>
                   <AssessmentBadge assessment={row.assessment} size="sm" />
                 </div>
               </li>
             ))}
           </ul>
-        </motion.div>
+        </div>
       </section>
 
       <section className="mx-auto w-full max-w-5xl px-4 pb-14">

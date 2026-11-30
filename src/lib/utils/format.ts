@@ -27,6 +27,13 @@ export function formatPercent(value: number, signed = true): string {
   return formatted;
 }
 
+/** Green for gains, red for losses — use on any signed +/- value. */
+export function signedToneClass(value: number): string {
+  if (value > 0) return "text-bullish";
+  if (value < 0) return "text-bearish";
+  return "text-muted-foreground";
+}
+
 export function formatNumber(value: number): string {
   return new Intl.NumberFormat("en-US").format(value);
 }

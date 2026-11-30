@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { DEMO_MODE } from "@/config/app";
-import { fetchAnalysis, fetchBars, fetchQuote } from "@/lib/api/client";
+import { fetchAnalysis, fetchMarketAssessment } from "@/lib/api/client";
 import {
   getDemoAssessment,
   getDemoBars,
@@ -25,6 +25,7 @@ import { usePreferencesStore } from "@/stores/preferences-store";
 
 type State = {
   loading: boolean;
+  enriching: boolean;
   error: string | null;
   mode: "demo" | "live";
   quote: StockQuote | null;
@@ -37,28 +38,34 @@ type State = {
   bars: PriceBar[];
 };
 
-export function useStockData(symbol: string, range: "1D" | "1W" | "1M" | "3M" | "1Y" = "1D") {
+const empty: State = {
+  loading: true,
+  enriching: false,
+  error: null,
+  mode: DEMO_MODE ? "demo" : "live",
+  quote: null,
+  assessment: null,
+  explanation: null,
+  news: [],
+  levels: null,
+  risk: null,
+  indicators: null,
+  bars: [],
+};
+
+export function useStockData(
+  symbol: string,
+  range: "1D" | "1W" | "1M" | "3M" | "1Y" = "1D",
+) {
   const experience = usePreferencesStore((s) => s.experience);
-  const [state, setState] = useState<State>({
-    loading: true,
-    error: null,
-    mode: DEMO_MODE ? "demo" : "live",
-    quote: null,
-    assessment: null,
-    explanation: null,
-    news: [],
-    levels: null,
-    risk: null,
-    indicators: null,
-    bars: [],
-  });
+  const [state, setState] = useState<State>(empty);
 
   useEffect(() => {
     let cancelled = false;
     const upper = symbol.toUpperCase();
 
     async function load() {
-      setState((s) => ({ ...s, loading: true, error: null }));
+      setState({ ...empty, loading: true });
 
       try {
         if (DEMO_MODE) {
@@ -79,6 +86,7 @@ export function useStockData(symbol: string, range: "1D" | "1W" | "1M" | "3M" | 
           if (!cancelled) {
             setState({
               loading: false,
+              enriching: false,
               error: null,
               mode: "demo",
               quote,
@@ -103,34 +111,49 @@ export function useStockData(symbol: string, range: "1D" | "1W" | "1M" | "3M" | 
           return;
         }
 
-        const [quote, analysis, barsRes] = await Promise.all([
-          fetchQuote(upper),
-          fetchAnalysis(upper, experience),
-          fetchBars(upper, range),
-        ]);
+        // Phase 1: lightweight quote + assessment so the page paints fast.
+        const fast = await fetchMarketAssessment(upper);
+        if (cancelled) return;
 
-        if (!cancelled) {
-          setState({
-            loading: false,
-            error: null,
-            mode: "live",
-            quote,
-            assessment: analysis.assessment,
-            explanation: analysis.explanation,
-            news: analysis.news,
-            levels: null,
-            risk: null,
-            indicators: null,
-            bars: barsRes.bars,
-          });
-        }
+        setState({
+          loading: false,
+          enriching: true,
+          error: null,
+          mode: "live",
+          quote: fast.quote,
+          assessment: fast.assessment,
+          explanation: null,
+          news: [],
+          levels: null,
+          risk: null,
+          indicators: null,
+          bars: [],
+        });
+
+        // Phase 2: AI explanation only. Chart loads its own bars to avoid
+        // stacking rate-limited market calls on the critical path.
+        const analysis = await fetchAnalysis(upper, experience).catch(() => null);
+
+        if (cancelled) return;
+
+        setState((s) => ({
+          ...s,
+          enriching: false,
+          explanation: analysis?.explanation ?? null,
+          news: analysis?.news ?? [],
+          assessment: analysis?.assessment ?? s.assessment,
+          quote: analysis?.quote ?? s.quote,
+        }));
       } catch (error) {
         if (!cancelled) {
           setState((s) => ({
             ...s,
             loading: false,
+            enriching: false,
             error:
-              error instanceof Error ? error.message : "Failed to load market data",
+              error instanceof Error
+                ? error.message
+                : "Failed to load market data",
           }));
         }
       }

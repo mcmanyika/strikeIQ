@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AssessmentBadge } from "@/components/signals/assessment-badge";
 import { DEMO_SIGNAL_HISTORY } from "@/lib/demo/history";
+import { SignedText } from "@/components/shared/signed-text";
 import { formatCurrency, formatDateTime, formatPercent } from "@/lib/utils/format";
 import { SIGNAL_MODEL_VERSION } from "@/config/app";
 
@@ -31,9 +32,13 @@ export default function HistoryPage() {
                 </p>
                 <p className="mt-2 text-sm">
                   Subsequent move:{" "}
-                  {entry.subsequentMovePercent == null
-                    ? "—"
-                    : formatPercent(entry.subsequentMovePercent)}
+                  {entry.subsequentMovePercent == null ? (
+                    "—"
+                  ) : (
+                    <SignedText value={entry.subsequentMovePercent}>
+                      {formatPercent(entry.subsequentMovePercent)}
+                    </SignedText>
+                  )}
                   {entry.invalidated ? " · Invalidated" : ""}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">

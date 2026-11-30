@@ -3,9 +3,9 @@
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/shared/empty-state";
+import { SignedText } from "@/components/shared/signed-text";
 import { formatCurrency, formatDate } from "@/lib/utils/format";
 import { usePaperTradingStore } from "@/stores/paper-trading-store";
-import { cn } from "@/lib/utils";
 import Link from "next/link";
 
 export default function PaperTradingPage() {
@@ -121,14 +121,9 @@ export default function PaperTradingPage() {
                   <span className="text-muted-foreground">
                     {p.symbol} {p.type} {p.strike}
                   </span>
-                  <span
-                    className={cn(
-                      "font-medium tabular-nums",
-                      pnl >= 0 ? "text-foreground" : "text-muted-foreground",
-                    )}
-                  >
+                  <SignedText value={pnl} className="font-medium tabular-nums">
                     {formatCurrency(pnl, { signed: true })}
-                  </span>
+                  </SignedText>
                 </div>
               );
             })}

@@ -32,63 +32,61 @@ export function useWatchlistData(symbols: string[]) {
 
   useEffect(() => {
     let cancelled = false;
-    const timer = window.setTimeout(() => {
-      void (async () => {
-        if (!key) {
+
+    void (async () => {
+      if (!key) {
+        if (!cancelled) {
+          setRows([]);
+          setLoading(false);
+        }
+        return;
+      }
+
+      setLoading(true);
+      setError(null);
+
+      try {
+        if (DEMO_MODE) {
+          const demoRows = key.split(",").filter(Boolean).map((symbol) => ({
+            symbol,
+            quote: getDemoQuote(symbol),
+            assessment: getDemoAssessment(symbol),
+            error: null,
+          }));
           if (!cancelled) {
-            setRows([]);
+            setRows(demoRows);
+            setMode("demo");
             setLoading(false);
           }
           return;
         }
 
-        setLoading(true);
-        setError(null);
-
-        try {
-          if (DEMO_MODE) {
-            const demoRows = key.split(",").filter(Boolean).map((symbol) => ({
-              symbol,
-              quote: getDemoQuote(symbol),
-              assessment: getDemoAssessment(symbol),
-              error: null,
-            }));
-            if (!cancelled) {
-              setRows(demoRows);
-              setMode("demo");
-              setLoading(false);
-            }
-            return;
-          }
-
-          const res = await fetch(
-            `/api/market/watchlist?symbols=${encodeURIComponent(key)}`,
+        const res = await fetch(
+          `/api/market/watchlist?symbols=${encodeURIComponent(key)}`,
+        );
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(
+            typeof data?.error === "string"
+              ? data.error
+              : `Watchlist failed (${res.status})`,
           );
-          const data = await res.json();
-          if (!res.ok) {
-            throw new Error(
-              typeof data?.error === "string"
-                ? data.error
-                : `Watchlist failed (${res.status})`,
-            );
-          }
-          if (!cancelled) {
-            setRows(data.rows as WatchlistRow[]);
-            setMode(data.mode === "live" ? "live" : "demo");
-            setLoading(false);
-          }
-        } catch (err) {
-          if (!cancelled) {
-            setError(err instanceof Error ? err.message : "Failed to load watchlist");
-            setLoading(false);
-          }
         }
-      })();
-    }, 0);
+        if (!cancelled) {
+          setRows(data.rows as WatchlistRow[]);
+          setMode(data.mode === "live" ? "live" : "demo");
+          setLoading(false);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : "Failed to load watchlist");
+          setLoading(false);
+        }
+      }
+    })();
 
     return () => {
       cancelled = true;
-      window.clearTimeout(timer);
     };
   }, [key]);
 

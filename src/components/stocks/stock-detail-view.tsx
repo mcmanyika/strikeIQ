@@ -9,8 +9,8 @@ import {
   Star,
   Wallet,
 } from "lucide-react";
+import dynamic from "next/dynamic";
 import { toast } from "sonner";
-import { PriceChart } from "@/components/stocks/price-chart";
 import { StockAvatar } from "@/components/stocks/stock-avatar";
 import {
   AssessmentBadge,
@@ -20,10 +20,22 @@ import { MarketStatusPill } from "@/components/shared/market-status-pill";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useStockData } from "@/hooks/use-stock-data";
+import { SignedText } from "@/components/shared/signed-text";
 import { formatCurrency, formatDateTime, formatPercent } from "@/lib/utils/format";
 import { useAlertsStore } from "@/stores/alerts-store";
 import { useWatchlistStore } from "@/stores/watchlist-store";
 import { cn } from "@/lib/utils";
+
+const PriceChart = dynamic(
+  () =>
+    import("@/components/stocks/price-chart").then((m) => m.PriceChart),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-[260px] animate-pulse rounded-lg border border-border bg-card" />
+    ),
+  },
+);
 
 const INDICATOR_HELP: Record<string, string> = {
   RSI: "Shows whether recent buying or selling has been stretched.",
@@ -40,7 +52,7 @@ const INDICATOR_HELP: Record<string, string> = {
 
 export function StockDetailView({ symbol }: { symbol: string }) {
   const upper = symbol.toUpperCase();
-  const data = useStockData(upper, "1M");
+  const data = useStockData(upper, "1D");
   const has = useWatchlistStore((s) => s.has);
   const toggle = useWatchlistStore((s) => s.toggle);
   const trackView = useWatchlistStore((s) => s.trackView);
@@ -96,16 +108,26 @@ export function StockDetailView({ symbol }: { symbol: string }) {
                 </h1>
                 <span className="text-sm text-muted-foreground">{quote.symbol}</span>
                 <MarketStatusPill />
-                <span className="rounded border border-border px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
+                <span
+                  className={cn(
+                    "rounded border px-1.5 py-0.5 text-[10px] uppercase tracking-wide",
+                    data.mode === "live"
+                      ? "border-bullish/30 bg-bullish/15 text-bullish"
+                      : "border-border text-muted-foreground",
+                  )}
+                >
                   {data.mode}
                 </span>
               </div>
               <p className="mt-1 text-xl font-semibold tabular-nums">
                 {formatCurrency(quote.price)}
-                <span className="ml-2 text-sm font-normal text-muted-foreground">
+                <SignedText
+                  value={quote.changePercent}
+                  className="ml-2 text-sm font-normal"
+                >
                   {formatCurrency(quote.change, { signed: true })} (
                   {formatPercent(quote.changePercent)})
-                </span>
+                </SignedText>
               </p>
               <p className="mt-0.5 text-[11px] text-muted-foreground">
                 Updated {formatDateTime(quote.updatedAt)}
@@ -131,7 +153,7 @@ export function StockDetailView({ symbol }: { symbol: string }) {
         </div>
       </section>
 
-      <PriceChart symbol={upper} bars={data.bars} isDemo={quote.isDemo} />
+      <PriceChart symbol={upper} isDemo={quote.isDemo} />
 
       <section className="rounded-lg border border-border bg-card px-3 py-3">
         <div className="flex flex-wrap items-center gap-2">
@@ -149,6 +171,11 @@ export function StockDetailView({ symbol }: { symbol: string }) {
           </p>
         ) : null}
         <p className="mt-2 text-sm font-medium">{assessment.summary}</p>
+        {data.enriching ? (
+          <p className="mt-1.5 text-[11px] text-muted-foreground">
+            Loading AI explanation…
+          </p>
+        ) : null}
       </section>
 
       <section className="grid gap-2 md:grid-cols-2">

@@ -9,6 +9,7 @@ import { Sparkline } from "@/components/charts/sparkline";
 import { StockAvatar } from "@/components/stocks/stock-avatar";
 import { Button } from "@/components/ui/button";
 import { getDemoSparkline } from "@/lib/demo/stocks";
+import { SignedText } from "@/components/shared/signed-text";
 import {
   formatCurrency,
   formatPercent,
@@ -129,9 +130,12 @@ export function StockCard({
                   <span className="font-semibold">
                     {formatCurrency(quote.price)}
                   </span>
-                  <span className="ml-1.5 text-xs text-muted-foreground">
+                  <SignedText
+                    value={quote.changePercent}
+                    className="ml-1.5 text-xs"
+                  >
                     {formatPercent(quote.changePercent)}
-                  </span>
+                  </SignedText>
                 </p>
               </div>
               <div className="flex items-center gap-2">

@@ -27,6 +27,15 @@ const RANGES: ChartRange[] = [
   { key: "1Y", label: "1Y" },
 ];
 
+const MIN_HEIGHT = 160;
+const MAX_HEIGHT = 640;
+const DEFAULT_HEIGHT = 220;
+const STORAGE_KEY = "strikeiq.chartHeight";
+
+function clampHeight(value: number) {
+  return Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, Math.round(value)));
+}
+
 export function PriceChart({
   symbol,
   bars: initialBars,
@@ -41,16 +50,33 @@ export function PriceChart({
   const seriesRef = useRef<ISeriesApi<"Line"> | ISeriesApi<"Candlestick"> | null>(
     null,
   );
+  const dragRef = useRef<{ startY: number; startHeight: number } | null>(null);
+  const heightRef = useRef(DEFAULT_HEIGHT);
   const [range, setRange] = useState<ChartRange["key"]>("1D");
   const [mode, setMode] = useState<"line" | "candle">("line");
   const [bars, setBars] = useState<PriceBar[]>(initialBars ?? []);
   const [error, setError] = useState<string | null>(null);
+  const [height, setHeight] = useState(DEFAULT_HEIGHT);
+  const [dragging, setDragging] = useState(false);
+
+  useEffect(() => {
+    heightRef.current = height;
+  }, [height]);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved) setHeight(clampHeight(Number(saved)));
+    } catch {
+      // ignore
+    }
+  }, []);
 
   useEffect(() => {
     if (!containerRef.current) return;
 
     const chart = createChart(containerRef.current, {
-      height: 220,
+      height,
       layout: {
         background: { type: ColorType.Solid, color: "transparent" },
         textColor: "#737373",
@@ -65,9 +91,11 @@ export function PriceChart({
     chartRef.current = chart;
 
     const ro = new ResizeObserver(() => {
-      if (containerRef.current) {
-        chart.applyOptions({ width: containerRef.current.clientWidth });
-      }
+      if (!containerRef.current || !chartRef.current) return;
+      chartRef.current.applyOptions({
+        width: containerRef.current.clientWidth,
+        height: containerRef.current.clientHeight,
+      });
     });
     ro.observe(containerRef.current);
 
@@ -77,7 +105,17 @@ export function PriceChart({
       chartRef.current = null;
       seriesRef.current = null;
     };
+    // Create once; height updates go through ResizeObserver / applyOptions.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (!containerRef.current || !chartRef.current) return;
+    chartRef.current.applyOptions({
+      width: containerRef.current.clientWidth,
+      height,
+    });
+  }, [height]);
 
   useEffect(() => {
     let cancelled = false;
@@ -150,6 +188,44 @@ export function PriceChart({
     chart.timeScale().fitContent();
   }, [bars, mode]);
 
+  useEffect(() => {
+    if (!dragging) return;
+
+    function onMove(event: PointerEvent) {
+      if (!dragRef.current) return;
+      const next = clampHeight(
+        dragRef.current.startHeight + (event.clientY - dragRef.current.startY),
+      );
+      heightRef.current = next;
+      setHeight(next);
+    }
+
+    function onUp() {
+      dragRef.current = null;
+      setDragging(false);
+      try {
+        window.localStorage.setItem(STORAGE_KEY, String(heightRef.current));
+      } catch {
+        // ignore
+      }
+    }
+
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    };
+  }, [dragging]);
+
+  function startDrag(event: React.PointerEvent<HTMLButtonElement>) {
+    event.preventDefault();
+    dragRef.current = { startY: event.clientY, startHeight: heightRef.current };
+    setDragging(true);
+  }
+
   return (
     <div className="rounded-lg border border-border bg-card p-3">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -187,8 +263,24 @@ export function PriceChart({
           </Button>
         </div>
       </div>
-      <div ref={containerRef} className="w-full" />
-      <p className="mt-2 text-[11px] text-muted-foreground">
+      <div
+        ref={containerRef}
+        className="w-full overflow-hidden"
+        style={{ height }}
+      />
+      <button
+        type="button"
+        aria-label="Resize chart"
+        onPointerDown={startDrag}
+        className={cn(
+          "mt-1 flex h-3 w-full cursor-ns-resize items-center justify-center rounded-sm",
+          "text-muted-foreground hover:bg-muted/60",
+          dragging && "bg-muted",
+        )}
+      >
+        <span className="h-0.5 w-8 rounded-full bg-border" aria-hidden />
+      </button>
+      <p className="mt-1 text-[11px] text-muted-foreground">
         {error
           ? error
           : DEMO_MODE || isDemo

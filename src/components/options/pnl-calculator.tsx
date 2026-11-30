@@ -210,8 +210,8 @@ function Metric({
       <p
         className={cn(
           "mt-0.5 text-sm font-semibold tabular-nums",
-          tone === "up" && "text-foreground",
-          tone === "down" && "text-muted-foreground",
+          tone === "up" && "text-bullish",
+          tone === "down" && "text-bearish",
         )}
       >
         {value}

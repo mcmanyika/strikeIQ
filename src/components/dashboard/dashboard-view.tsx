@@ -17,6 +17,7 @@ import {
 import { useWatchlistData } from "@/hooks/use-watchlist-data";
 import { getDemoMarketOverview } from "@/lib/demo/stocks";
 import { getGreeting } from "@/lib/market-data/market-status";
+import { SignedText } from "@/components/shared/signed-text";
 import { formatCurrency, formatPercent } from "@/lib/utils/format";
 import { useAuthStore } from "@/stores/auth-store";
 import { useWatchlistStore } from "@/stores/watchlist-store";
@@ -106,9 +107,12 @@ export function DashboardView() {
               <p className="text-[11px] text-muted-foreground">{idx.name}</p>
               <p className="mt-0.5 text-sm font-semibold tabular-nums">
                 {formatCurrency(idx.price, { compact: true })}
-                <span className="ml-1.5 text-[11px] font-normal text-muted-foreground">
+                <SignedText
+                  value={idx.changePercent}
+                  className="ml-1.5 text-[11px] font-normal"
+                >
                   {formatPercent(idx.changePercent)}
-                </span>
+                </SignedText>
               </p>
             </div>
           ))}

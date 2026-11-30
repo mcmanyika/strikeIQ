@@ -9,6 +9,9 @@ interface AuthState {
   user: DemoUser | null;
   isAuthenticated: boolean;
   authProvider: "demo" | "firebase";
+  /** False until localStorage rehydrate + Firebase auth resolve (if configured). */
+  authReady: boolean;
+  setAuthReady: (ready: boolean) => void;
   setFirebaseUser: (user: DemoUser) => void;
   clearSession: () => void;
   login: (email: string, password?: string, displayName?: string) => Promise<void>;
@@ -32,6 +35,8 @@ export const useAuthStore = create<AuthState>()(
       user: null,
       isAuthenticated: false,
       authProvider: "demo",
+      authReady: false,
+      setAuthReady: (authReady) => set({ authReady }),
       setFirebaseUser: (user) =>
         set({ user, isAuthenticated: true, authProvider: "firebase" }),
       clearSession: () =>
@@ -47,6 +52,7 @@ export const useAuthStore = create<AuthState>()(
           user: demoUser(email, displayName ?? email.split("@")[0] ?? "Trader"),
           isAuthenticated: true,
           authProvider: "demo",
+          authReady: true,
         });
       },
       loginWithGoogle: async () => {
@@ -62,6 +68,7 @@ export const useAuthStore = create<AuthState>()(
           user: demoUser("demo@strikeiq.app", "Demo Trader"),
           isAuthenticated: true,
           authProvider: "demo",
+          authReady: true,
         });
       },
       register: async (email, password, displayName) => {
@@ -83,6 +90,7 @@ export const useAuthStore = create<AuthState>()(
           user: demoUser(email, displayName),
           isAuthenticated: true,
           authProvider: "demo",
+          authReady: true,
         });
       },
       logout: async () => {
@@ -95,13 +103,31 @@ export const useAuthStore = create<AuthState>()(
             // fall through to local clear
           }
         }
-        set({ user: null, isAuthenticated: false, authProvider: "demo" });
+        set({
+          user: null,
+          isAuthenticated: false,
+          authProvider: "demo",
+          authReady: true,
+        });
       },
       setRole: (role) =>
         set((state) =>
           state.user ? { user: { ...state.user, role } } : state,
         ),
     }),
-    { name: "strikeiq-auth" },
+    {
+      name: "strikeiq-auth",
+      partialize: (state) => ({
+        user: state.user,
+        isAuthenticated: state.isAuthenticated,
+        authProvider: state.authProvider,
+      }),
+      onRehydrateStorage: () => (state) => {
+        // Demo auth is ready after rehydrate; Firebase waits for AuthProvider.
+        if (!isFirebaseClientConfigured()) {
+          state?.setAuthReady(true);
+        }
+      },
+    },
   ),
 );

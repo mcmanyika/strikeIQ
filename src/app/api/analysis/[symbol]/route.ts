@@ -51,9 +51,12 @@ export async function GET(
     const quote = await market.getQuote(symbol);
     if (!quote) return jsonError("Quote not found", 404);
 
-    const bars = await market.getBars(symbol, "1M");
+    // Bars + headlines in parallel, then AI explain.
+    const [bars, news] = await Promise.all([
+      market.getBars(symbol, "1M"),
+      getNewsProvider().getHeadlines(symbol, 5),
+    ]);
     const assessment = assessFromMarket(quote, bars);
-    const news = await getNewsProvider().getHeadlines(symbol, 5);
     const explanation = await getAiProvider().explain({
       quote,
       assessment,

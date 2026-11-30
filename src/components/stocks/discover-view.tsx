@@ -16,6 +16,7 @@ import {
   getDemoQuote,
   searchDemoStocks,
 } from "@/lib/demo/stocks";
+import { SignedText } from "@/components/shared/signed-text";
 import { formatCurrency, formatPercent } from "@/lib/utils/format";
 import { useWatchlistStore } from "@/stores/watchlist-store";
 import type { StockQuote } from "@/types";
@@ -229,7 +230,10 @@ function ResultRow({
             </span>
           </p>
           <p className="text-xs tabular-nums text-muted-foreground">
-            {formatCurrency(quote.price)} {formatPercent(quote.changePercent)}
+            {formatCurrency(quote.price)}{" "}
+            <SignedText value={quote.changePercent}>
+              {formatPercent(quote.changePercent)}
+            </SignedText>
           </p>
         </div>
       </Link>
