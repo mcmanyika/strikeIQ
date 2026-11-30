@@ -1,14 +1,30 @@
+function formatCompactUsd(abs: number): string {
+  // Deterministic compact formatting — Intl compact notation can differ
+  // between Node and browsers (e.g. $19.10K vs $19.1K) and break hydration.
+  if (abs >= 1_000_000_000) {
+    return `$${(abs / 1_000_000_000).toFixed(2).replace(/\.?0+$/, "")}B`;
+  }
+  if (abs >= 1_000_000) {
+    return `$${(abs / 1_000_000).toFixed(2).replace(/\.?0+$/, "")}M`;
+  }
+  if (abs >= 1_000) {
+    return `$${(abs / 1_000).toFixed(2).replace(/\.?0+$/, "")}K`;
+  }
+  return `$${abs.toFixed(2)}`;
+}
+
 export function formatCurrency(
   value: number,
   options?: { compact?: boolean; signed?: boolean },
 ): string {
   const abs = Math.abs(value);
-  const formatted = new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    notation: options?.compact && abs >= 1000 ? "compact" : "standard",
-    maximumFractionDigits: abs < 1 ? 2 : 2,
-  }).format(abs);
+  const formatted = options?.compact
+    ? formatCompactUsd(abs)
+    : new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 2,
+      }).format(abs);
 
   if (options?.signed) {
     if (value > 0) return `+${formatted}`;
