@@ -6,9 +6,9 @@ import { SIGNAL_MODEL_VERSION } from "@/config/app";
 
 export default function HistoryPage() {
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-6">
+    <div className="mx-auto w-full max-w-4xl space-y-4">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Signal history</h1>
+        <h1 className="text-xl font-semibold tracking-tight">Signal history</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Transparent demo history for model version {SIGNAL_MODEL_VERSION}.
           Directional moves are not the same as options profitability.
@@ -20,7 +20,7 @@ export default function HistoryPage() {
           <Link
             key={entry.id}
             href={`/stock/${entry.symbol}`}
-            className="block rounded-2xl border border-border bg-card p-4 transition-colors hover:bg-accent/40"
+            className="block rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent/40"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>

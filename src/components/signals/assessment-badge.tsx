@@ -4,19 +4,16 @@ import { cn } from "@/lib/utils";
 
 const assessmentConfig = {
   CALL: {
-    label: "CALL SETUP",
+    label: "CALL",
     icon: ArrowUpRight,
-    className: "bg-bullish/15 text-bullish border-bullish/30",
   },
   PUT: {
-    label: "PUT SETUP",
+    label: "PUT",
     icon: ArrowDownRight,
-    className: "bg-bearish/15 text-bearish border-bearish/30",
   },
   WAIT: {
     label: "WAIT",
     icon: PauseCircle,
-    className: "bg-caution/15 text-caution border-caution/30",
   },
 } as const;
 
@@ -42,9 +39,9 @@ export function AssessmentBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border font-semibold tracking-wide",
-        size === "sm" ? "px-2 py-0.5 text-[10px]" : "px-2.5 py-1 text-xs",
-        config.className,
+        "inline-flex items-center gap-1 rounded border border-border bg-background font-medium tracking-wide text-foreground",
+        size === "sm" ? "px-1.5 py-0.5 text-[10px]" : "px-2 py-0.5 text-xs",
+        assessment === "WAIT" && "text-muted-foreground",
         className,
       )}
     >
@@ -56,6 +53,6 @@ export function AssessmentBadge({
 
 export function SetupStatusLabel({ status }: { status: SetupStatus }) {
   return (
-    <span className="text-sm text-muted-foreground">{statusLabels[status]}</span>
+    <span className="text-xs text-muted-foreground">{statusLabels[status]}</span>
   );
 }

@@ -4,9 +4,9 @@ import { SUBSCRIPTION_TIERS } from "@/config/app";
 
 export default function SubscriptionPage() {
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-6">
+    <div className="mx-auto w-full max-w-4xl space-y-4">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Subscription</h1>
+        <h1 className="text-xl font-semibold tracking-tight">Subscription</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Prices are initial business assumptions. Stripe Checkout is not live
           until keys are configured — demo users are treated as Pro locally.
@@ -17,7 +17,7 @@ export default function SubscriptionPage() {
         {SUBSCRIPTION_TIERS.map((tier) => (
           <div
             key={tier.id}
-            className={`rounded-2xl border p-5 ${
+            className={`rounded-lg border p-5 ${
               tier.highlighted
                 ? "border-foreground bg-card"
                 : "border-border bg-card/80"

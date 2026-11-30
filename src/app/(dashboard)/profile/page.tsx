@@ -16,10 +16,10 @@ export default function ProfilePage() {
   const watchlistCount = useWatchlistStore((s) => s.items.length);
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-6">
-      <h1 className="text-2xl font-semibold tracking-tight">Profile</h1>
+    <div className="mx-auto w-full max-w-2xl space-y-4">
+      <h1 className="text-xl font-semibold tracking-tight">Profile</h1>
 
-      <div className="rounded-2xl border border-border bg-card p-5">
+      <div className="rounded-lg border border-border bg-card p-5">
         <div className="flex items-center gap-4">
           <Avatar size="lg">
             <AvatarFallback>
@@ -40,7 +40,7 @@ export default function ProfilePage() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-border bg-card p-5 space-y-3 text-sm">
+      <div className="rounded-lg border border-border bg-card p-5 space-y-3 text-sm">
         <p>
           Experience:{" "}
           <span className="font-medium capitalize">

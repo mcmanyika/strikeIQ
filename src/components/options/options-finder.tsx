@@ -118,14 +118,14 @@ export function OptionsFinder({
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-6">
+    <div className="mx-auto w-full max-w-3xl space-y-4">
       <div>
         <p className="text-sm text-muted-foreground">
           <Link href={`/stock/${upper}`} className="hover:underline">
             {demoQuote?.name ?? upper} ({upper})
           </Link>
         </p>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight">
+        <h1 className="mt-1 text-xl font-semibold tracking-tight">
           Options finder
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -152,7 +152,7 @@ export function OptionsFinder({
       </div>
 
       {step === 0 ? (
-        <section className="rounded-2xl border border-border bg-card p-5">
+        <section className="rounded-lg border border-border bg-card p-5">
           <h2 className="font-semibold">How much are you willing to spend?</h2>
           <div className="mt-4 flex flex-wrap gap-2">
             {BUDGETS.map((b) => (
@@ -206,7 +206,7 @@ export function OptionsFinder({
       ) : null}
 
       {step === 1 ? (
-        <section className="rounded-2xl border border-border bg-card p-5">
+        <section className="rounded-lg border border-border bg-card p-5">
           <h2 className="font-semibold">
             How long are you planning to hold this trade?
           </h2>
@@ -250,7 +250,7 @@ export function OptionsFinder({
       ) : null}
 
       {step === 2 ? (
-        <section className="rounded-2xl border border-border bg-card p-5">
+        <section className="rounded-lg border border-border bg-card p-5">
           <h2 className="font-semibold">Risk preference</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             All purchased options can lose their entire premium.
@@ -317,7 +317,7 @@ export function OptionsFinder({
               {contracts.map((c) => (
                 <div
                   key={c.id}
-                  className="rounded-2xl border border-border bg-card p-4"
+                  className="rounded-lg border border-border bg-card p-4"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
@@ -410,7 +410,7 @@ export function OptionsFinder({
           )}
 
           {compared.length > 0 ? (
-            <div className="rounded-2xl border border-border bg-card p-4">
+            <div className="rounded-lg border border-border bg-card p-4">
               <h3 className="font-semibold">Compare ({compared.length}/3)</h3>
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full min-w-[480px] text-left text-sm">

@@ -43,71 +43,69 @@ export function LandingPage() {
     <div className="min-h-dvh bg-background text-foreground">
       <MarketingHeader />
 
-      <section className="mx-auto w-full max-w-5xl px-4 pb-10 pt-10 md:pb-14 md:pt-16">
+      <section className="mx-auto w-full max-w-5xl px-4 pt-8 pb-8 md:pt-12 md:pb-10">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          className="max-w-2xl"
+          transition={{ duration: 0.35 }}
+          className="max-w-xl"
         >
-          <p className="text-sm font-medium tracking-wide text-muted-foreground">
+          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
             StrikeIQ
           </p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight text-balance sm:text-5xl md:text-[3.25rem] md:leading-[1.1]">
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl md:text-[2.75rem] md:leading-[1.1]">
             Make smarter options trading decisions.
           </h1>
-          <p className="mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">
-            Track your favorite stocks, discover potential CALL and PUT setups,
-            and understand the market in plain English.
+          <p className="mt-3 max-w-md text-sm text-muted-foreground sm:text-base">
+            Track stocks, surface CALL and PUT setups, and read the market in
+            plain English.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button size="lg" render={<Link href="/register" />}>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Button render={<Link href="/register" />}>
               Get Started Free
-              <ArrowRight className="size-4" />
+              <ArrowRight className="size-3.5" />
             </Button>
-            <Button size="lg" variant="outline" render={<Link href="/login" />}>
+            <Button variant="outline" render={<Link href="/login" />}>
               Explore Demo
             </Button>
           </div>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.12 }}
-          className="mt-14 overflow-hidden rounded-2xl border border-border bg-card"
+          transition={{ duration: 0.4, delay: 0.08 }}
+          className="mt-10 overflow-hidden rounded-lg border border-border bg-card"
         >
-          <div className="flex items-center justify-between border-b border-border px-5 py-3">
-            <p className="text-sm text-muted-foreground">Watchlist</p>
-            <p className="text-xs text-caution">Demo data</p>
+          <div className="flex items-center justify-between border-b border-border px-3 py-2">
+            <p className="text-xs text-muted-foreground">Watchlist</p>
+            <p className="text-[11px] text-muted-foreground">Demo</p>
           </div>
           <ul>
             {previewRows.map((row, i) => (
               <li
                 key={row.symbol}
-                className={`flex flex-wrap items-center justify-between gap-3 px-5 py-4 ${
+                className={`flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 ${
                   i < previewRows.length - 1 ? "border-b border-border" : ""
                 }`}
               >
                 <div className="min-w-0">
-                  <p className="font-medium">
-                    {row.name}{" "}
-                    <span className="text-muted-foreground">{row.symbol}</span>
+                  <p className="text-sm font-medium">
+                    {row.symbol}
+                    <span className="ml-1.5 font-normal text-muted-foreground">
+                      {row.name}
+                    </span>
                   </p>
-                  <p className="mt-0.5 text-sm text-muted-foreground">
+                  <p className="mt-0.5 text-xs text-muted-foreground">
                     {row.summary}
                   </p>
                 </div>
-                <div className="flex items-center gap-3">
-                  <p className="text-right tabular-nums">
+                <div className="flex items-center gap-2.5">
+                  <p className="text-right text-sm tabular-nums">
                     <span className="font-semibold">
                       {formatCurrency(row.price)}
                     </span>
-                    <span
-                      className={`ml-2 text-sm ${
-                        row.change >= 0 ? "text-bullish" : "text-bearish"
-                      }`}
-                    >
+                    <span className="ml-1.5 text-xs text-muted-foreground">
                       {formatPercent(row.change)}
                     </span>
                   </p>
@@ -119,8 +117,8 @@ export function LandingPage() {
         </motion.div>
       </section>
 
-      <section className="mx-auto w-full max-w-5xl px-4 pb-20">
-        <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
+      <section className="mx-auto w-full max-w-5xl px-4 pb-14">
+        <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
           <Link href="/how-it-works" className="hover:text-foreground">
             How it works
           </Link>

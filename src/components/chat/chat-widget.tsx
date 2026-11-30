@@ -89,33 +89,33 @@ export function ChatWidget() {
   }
 
   return (
-    <div className="pointer-events-none fixed right-4 bottom-20 z-50 md:bottom-6">
+    <div className="pointer-events-none fixed right-3 bottom-16 z-50 md:right-4 md:bottom-4">
       {open ? (
-        <div className="pointer-events-auto mb-3 flex h-[min(520px,70dvh)] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-lg">
-          <div className="flex items-center justify-between border-b border-border px-4 py-3">
+        <div className="pointer-events-auto mb-2 flex h-[min(440px,65dvh)] w-[min(340px,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-lg border border-border bg-background shadow-md">
+          <div className="flex items-center justify-between border-b border-border px-3 py-2">
             <div>
-              <p className="text-sm font-semibold">StrikeIQ Assistant</p>
-              <p className="text-xs text-muted-foreground">
-                Educational help
+              <p className="text-xs font-semibold">Assistant</p>
+              <p className="text-[11px] text-muted-foreground">
+                Educational
                 {symbol ? ` · ${symbol}` : ""}
               </p>
             </div>
             <Button
               variant="ghost"
-              size="icon-sm"
+              size="icon-xs"
               aria-label="Close chat"
               onClick={() => setOpen(false)}
             >
-              <X className="size-4" />
+              <X className="size-3.5" />
             </Button>
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto px-4 py-3">
+          <div className="flex-1 space-y-2 overflow-y-auto px-3 py-2.5">
             {messages.map((message, index) => (
               <div
                 key={`${message.role}-${index}`}
                 className={cn(
-                  "max-w-[90%] rounded-2xl px-3 py-2 text-sm whitespace-pre-wrap",
+                  "max-w-[90%] rounded-md px-2.5 py-1.5 text-xs whitespace-pre-wrap",
                   message.role === "assistant"
                     ? "bg-muted text-foreground"
                     : "ml-auto bg-foreground text-background",
@@ -125,7 +125,7 @@ export function ChatWidget() {
               </div>
             ))}
             {loading ? (
-              <div className="w-fit rounded-2xl bg-muted px-3 py-2 text-sm text-muted-foreground">
+              <div className="w-fit rounded-md bg-muted px-2.5 py-1.5 text-xs text-muted-foreground">
                 Thinking…
               </div>
             ) : null}
@@ -133,12 +133,12 @@ export function ChatWidget() {
           </div>
 
           {messages.length < 3 ? (
-            <div className="flex flex-wrap gap-2 border-t border-border px-3 py-2">
+            <div className="flex flex-wrap gap-1.5 border-t border-border px-2.5 py-2">
               {SUGGESTIONS.map((suggestion) => (
                 <button
                   key={suggestion}
                   type="button"
-                  className="rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground hover:bg-muted"
+                  className="rounded border border-border px-2 py-0.5 text-[11px] text-muted-foreground hover:bg-muted"
                   onClick={() => void send(suggestion)}
                 >
                   {suggestion}
@@ -148,7 +148,7 @@ export function ChatWidget() {
           ) : null}
 
           <form
-            className="flex items-center gap-2 border-t border-border p-3"
+            className="flex items-center gap-1.5 border-t border-border p-2"
             onSubmit={(e) => {
               e.preventDefault();
               void send(input);
@@ -157,29 +157,29 @@ export function ChatWidget() {
             <Input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about options or the app…"
+              placeholder="Ask about options…"
               disabled={loading}
-              className="h-9"
+              className="h-8 text-xs"
             />
             <Button
               type="submit"
-              size="icon"
+              size="icon-sm"
               disabled={loading || !input.trim()}
               aria-label="Send message"
             >
-              <Send className="size-4" />
+              <Send className="size-3.5" />
             </Button>
           </form>
         </div>
       ) : null}
 
       <Button
-        size="icon-lg"
-        className="pointer-events-auto size-12 rounded-full shadow-md"
+        size="icon"
+        className="pointer-events-auto size-10 rounded-full shadow-sm"
         aria-label={open ? "Close chat" : "Open chat"}
         onClick={() => setOpen((v) => !v)}
       >
-        {open ? <X className="size-5" /> : <MessageCircle className="size-5" />}
+        {open ? <X className="size-4" /> : <MessageCircle className="size-4" />}
       </Button>
     </div>
   );

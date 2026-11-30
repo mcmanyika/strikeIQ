@@ -53,26 +53,26 @@ export function StockDetailView({ symbol }: { symbol: string }) {
 
   if (data.loading) {
     return (
-      <div className="mx-auto w-full max-w-5xl space-y-4">
-        <Skeleton className="h-28 w-full rounded-2xl" />
-        <Skeleton className="h-72 w-full rounded-2xl" />
-        <Skeleton className="h-40 w-full rounded-2xl" />
+      <div className="mx-auto w-full max-w-5xl space-y-3">
+        <Skeleton className="h-20 w-full rounded-lg" />
+        <Skeleton className="h-56 w-full rounded-lg" />
+        <Skeleton className="h-28 w-full rounded-lg" />
       </div>
     );
   }
 
   if (data.error || !data.quote || !data.assessment) {
     return (
-      <div className="mx-auto max-w-3xl rounded-2xl border border-border bg-card p-8 text-center">
-        <h1 className="text-xl font-semibold">Unable to load stock</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+      <div className="mx-auto max-w-3xl rounded-lg border border-border bg-card p-6 text-center">
+        <h1 className="text-lg font-semibold">Unable to load stock</h1>
+        <p className="mt-1.5 text-sm text-muted-foreground">
           {data.error ?? "No data available for this symbol."}
         </p>
-        <p className="mt-2 text-xs text-muted-foreground">
+        <p className="mt-1.5 text-xs text-muted-foreground">
           Live mode never falls back to demo silently. Fix the API error or enable
           DEMO_MODE.
         </p>
-        <Button className="mt-6" render={<Link href="/discover" />}>
+        <Button className="mt-4" size="sm" render={<Link href="/discover" />}>
           Back to Discover
         </Button>
       </div>
@@ -81,45 +81,40 @@ export function StockDetailView({ symbol }: { symbol: string }) {
 
   const quote = data.quote;
   const assessment = data.explanation ?? data.assessment;
-  const positive = quote.changePercent >= 0;
   const onWatchlist = has(upper);
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-6">
-      <section className="rounded-2xl border border-border bg-card p-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <StockAvatar symbol={upper} size="lg" />
+    <div className="mx-auto w-full max-w-5xl space-y-4">
+      <section className="rounded-lg border border-border bg-card px-3 py-3">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex items-start gap-2.5">
+            <StockAvatar symbol={upper} size="md" />
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-2xl font-semibold tracking-tight">
+                <h1 className="text-lg font-semibold tracking-tight">
                   {quote.name}
                 </h1>
-                <span className="text-muted-foreground">{quote.symbol}</span>
+                <span className="text-sm text-muted-foreground">{quote.symbol}</span>
                 <MarketStatusPill />
-                <span className="rounded-full border border-border px-2 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
+                <span className="rounded border border-border px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
                   {data.mode}
                 </span>
               </div>
-              <p className="mt-2 text-3xl font-semibold tabular-nums">
+              <p className="mt-1 text-xl font-semibold tabular-nums">
                 {formatCurrency(quote.price)}
-                <span
-                  className={cn(
-                    "ml-3 text-base font-medium",
-                    positive ? "text-bullish" : "text-bearish",
-                  )}
-                >
+                <span className="ml-2 text-sm font-normal text-muted-foreground">
                   {formatCurrency(quote.change, { signed: true })} (
                   {formatPercent(quote.changePercent)})
                 </span>
               </p>
-              <p className="mt-1 text-xs text-muted-foreground">
+              <p className="mt-0.5 text-[11px] text-muted-foreground">
                 Updated {formatDateTime(quote.updatedAt)}
-                {quote.isDemo ? " · Demo data" : " · Live feed"}
+                {quote.isDemo ? " · Demo" : " · Live"}
               </p>
             </div>
           </div>
           <Button
+            size="sm"
             variant={onWatchlist ? "secondary" : "outline"}
             onClick={() => {
               toggle(upper);
@@ -130,50 +125,49 @@ export function StockDetailView({ symbol }: { symbol: string }) {
               );
             }}
           >
-            <Star className={cn("size-4", onWatchlist && "fill-current")} />
-            {onWatchlist ? "Watching" : "Add to Watchlist"}
+            <Star className={cn("size-3.5", onWatchlist && "fill-current")} />
+            {onWatchlist ? "Watching" : "Watch"}
           </Button>
         </div>
       </section>
 
       <PriceChart symbol={upper} bars={data.bars} isDemo={quote.isDemo} />
 
-      <section className="rounded-2xl border border-border bg-card p-5">
-        <div className="flex flex-wrap items-center gap-3">
+      <section className="rounded-lg border border-border bg-card px-3 py-3">
+        <div className="flex flex-wrap items-center gap-2">
           <AssessmentBadge assessment={assessment.assessment} />
           <SetupStatusLabel status={assessment.status} />
           {data.assessment.strength != null ? (
-            <span className="rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground">
-              Setup strength {data.assessment.strength}/100
+            <span className="rounded border border-border px-1.5 py-0.5 text-[11px] text-muted-foreground">
+              Strength {data.assessment.strength}/100
             </span>
           ) : null}
         </div>
         {data.assessment.strength != null ? (
-          <p className="mt-2 text-xs text-muted-foreground">
-            This score is experimental research output — not a probability of
-            profit.
+          <p className="mt-1.5 text-[11px] text-muted-foreground">
+            Experimental research output — not a probability of profit.
           </p>
         ) : null}
-        <p className="mt-4 text-lg font-medium">{assessment.summary}</p>
+        <p className="mt-2 text-sm font-medium">{assessment.summary}</p>
       </section>
 
-      <section className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-2xl border border-border bg-card p-5">
-          <h2 className="font-semibold">Why this assessment?</h2>
-          <ul className="mt-3 space-y-2">
+      <section className="grid gap-2 md:grid-cols-2">
+        <div className="rounded-lg border border-border bg-card px-3 py-3">
+          <h2 className="text-sm font-medium">Why this assessment?</h2>
+          <ul className="mt-2 space-y-1">
             {assessment.reasons.map((reason) => (
-              <li key={reason} className="text-sm text-muted-foreground">
-                • {reason}
+              <li key={reason} className="text-xs text-muted-foreground">
+                · {reason}
               </li>
             ))}
           </ul>
         </div>
-        <div className="rounded-2xl border border-border bg-card p-5">
-          <h2 className="font-semibold">Risks to review</h2>
-          <ul className="mt-3 space-y-2">
+        <div className="rounded-lg border border-border bg-card px-3 py-3">
+          <h2 className="text-sm font-medium">Risks to review</h2>
+          <ul className="mt-2 space-y-1">
             {assessment.risks.map((item) => (
-              <li key={item} className="text-sm text-muted-foreground">
-                • {item}
+              <li key={item} className="text-xs text-muted-foreground">
+                · {item}
               </li>
             ))}
           </ul>
@@ -181,9 +175,9 @@ export function StockDetailView({ symbol }: { symbol: string }) {
       </section>
 
       {data.news.length > 0 ? (
-        <section className="rounded-2xl border border-border bg-card p-5">
-          <h2 className="font-semibold">Related news</h2>
-          <ul className="mt-3 space-y-3">
+        <section className="rounded-lg border border-border bg-card px-3 py-3">
+          <h2 className="text-sm font-medium">Related news</h2>
+          <ul className="mt-2 space-y-2">
             {data.news.slice(0, 5).map((article) => (
               <li key={article.id}>
                 <a
@@ -194,7 +188,7 @@ export function StockDetailView({ symbol }: { symbol: string }) {
                 >
                   {article.title}
                 </a>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-[11px] text-muted-foreground">
                   {article.source}
                   {article.isDemo ? " · Demo" : ""}
                 </p>
@@ -205,24 +199,24 @@ export function StockDetailView({ symbol }: { symbol: string }) {
       ) : null}
 
       {data.levels ? (
-        <section className="rounded-2xl border border-border bg-card p-5">
-          <h2 className="font-semibold">Important price levels</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+        <section className="rounded-lg border border-border bg-card px-3 py-3">
+          <h2 className="text-sm font-medium">Price levels</h2>
+          <p className="mt-0.5 text-[11px] text-muted-foreground">
             Horizon: {data.levels.horizon}
           </p>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
             {[
               ["Current", data.levels.current],
-              ["Entry condition", data.levels.entryCondition],
+              ["Entry", data.levels.entryCondition],
               ["Support", data.levels.support],
               ["Resistance", data.levels.resistance],
-              ["Potential target", data.levels.target],
+              ["Target", data.levels.target],
               ["Invalidation", data.levels.invalidation],
             ].map(([label, value]) =>
               value == null ? null : (
-                <div key={String(label)} className="rounded-xl bg-muted/50 p-3">
-                  <p className="text-xs text-muted-foreground">{label}</p>
-                  <p className="mt-1 font-semibold tabular-nums">
+                <div key={String(label)} className="rounded-md bg-muted/50 px-2.5 py-2">
+                  <p className="text-[11px] text-muted-foreground">{label}</p>
+                  <p className="mt-0.5 text-sm font-semibold tabular-nums">
                     {formatCurrency(Number(value))}
                   </p>
                 </div>
@@ -233,11 +227,11 @@ export function StockDetailView({ symbol }: { symbol: string }) {
       ) : null}
 
       {data.risk ? (
-        <section className="rounded-2xl border border-border bg-card p-5">
-          <h2 className="font-semibold">Risk assessment</h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 text-sm">
+        <section className="rounded-lg border border-border bg-card px-3 py-3">
+          <h2 className="text-sm font-medium">Risk</h2>
+          <div className="mt-2 grid gap-1.5 text-xs sm:grid-cols-2">
             <p>
-              Relative setup risk:{" "}
+              Relative risk:{" "}
               <span className="font-medium capitalize">{data.risk.relativeRisk}</span>
             </p>
             <p>
@@ -245,13 +239,13 @@ export function StockDetailView({ symbol }: { symbol: string }) {
               <span className="font-medium capitalize">{data.risk.volatility}</span>
             </p>
             <p>
-              Upcoming earnings:{" "}
+              Earnings:{" "}
               <span className="font-medium">
                 {data.risk.upcomingEarnings ?? "None noted"}
               </span>
             </p>
             <p>
-              Conflicting indicators:{" "}
+              Conflicts:{" "}
               <span className="font-medium">
                 {data.risk.conflictingIndicators ? "Yes" : "No"}
               </span>
@@ -260,30 +254,33 @@ export function StockDetailView({ symbol }: { symbol: string }) {
         </section>
       ) : null}
 
-      <section className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
         {assessment.assessment !== "WAIT" ? (
           <>
             <Button
-              className="h-11"
+              size="sm"
+              className="h-9"
               render={<Link href={`/stock/${upper}/options?type=CALL`} />}
             >
-              Explore Call Options
+              Explore Calls
             </Button>
             <Button
-              className="h-11"
+              size="sm"
+              className="h-9"
               variant="outline"
               render={<Link href={`/stock/${upper}/options?type=PUT`} />}
             >
-              Explore Put Options
+              Explore Puts
             </Button>
           </>
         ) : (
-          <Button className="h-11" variant="outline" render={<Link href="/learn" />}>
+          <Button size="sm" className="h-9" variant="outline" render={<Link href="/learn" />}>
             Learn while you wait
           </Button>
         )}
         <Button
-          className="h-11"
+          size="sm"
+          className="h-9"
           variant="outline"
           onClick={() => {
             addAlert({
@@ -295,27 +292,28 @@ export function StockDetailView({ symbol }: { symbol: string }) {
             toast.success("Alert preference saved");
           }}
         >
-          <Bell className="size-4" />
-          Notify Me
+          <Bell className="size-3.5" />
+          Notify
         </Button>
         <Button
-          className="h-11"
+          size="sm"
+          className="h-9"
           variant="outline"
           render={<Link href="/paper-trading" />}
         >
-          <Wallet className="size-4" />
+          <Wallet className="size-3.5" />
           Paper Trade
         </Button>
       </section>
 
       {data.indicators ? (
-        <section className="rounded-2xl border border-border bg-card">
+        <section className="rounded-lg border border-border bg-card">
           <button
             type="button"
-            className="flex w-full items-center justify-between p-5 text-left"
+            className="flex w-full items-center justify-between px-3 py-2.5 text-left"
             onClick={() => setAdvancedOpen((o) => !o)}
           >
-            <span className="font-semibold">Advanced analytics</span>
+            <span className="text-sm font-medium">Advanced analytics</span>
             {advancedOpen ? (
               <ChevronUp className="size-4" />
             ) : (
@@ -323,7 +321,7 @@ export function StockDetailView({ symbol }: { symbol: string }) {
             )}
           </button>
           {advancedOpen ? (
-            <div className="space-y-3 border-t border-border p-5 pt-4">
+            <div className="space-y-2 border-t border-border px-3 py-2.5">
               {[
                 ["RSI", data.indicators.rsi?.toFixed(1)],
                 [
@@ -340,12 +338,12 @@ export function StockDetailView({ symbol }: { symbol: string }) {
               ].map(([label, value]) => (
                 <div key={String(label)}>
                   <div className="flex items-baseline justify-between gap-3">
-                    <p className="text-sm font-medium">{label}</p>
-                    <p className="text-sm tabular-nums text-muted-foreground">
+                    <p className="text-xs font-medium">{label}</p>
+                    <p className="text-xs tabular-nums text-muted-foreground">
                       {value ?? "—"}
                     </p>
                   </div>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-[11px] text-muted-foreground">
                     {INDICATOR_HELP[String(label)]}
                   </p>
                 </div>

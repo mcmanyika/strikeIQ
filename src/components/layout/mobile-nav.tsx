@@ -30,14 +30,14 @@ export function MobileNav() {
               <Link
                 href={item.href}
                 className={cn(
-                  "relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium",
+                  "relative flex min-h-12 flex-col items-center justify-center gap-0.5 text-[10px] font-medium",
                   active ? "text-foreground" : "text-muted-foreground",
                 )}
               >
                 <span className="relative">
-                  <Icon className="size-5" />
+                  <Icon className="size-4" />
                   {item.href === "/alerts" && unread > 0 ? (
-                    <span className="absolute -right-2 -top-1 flex size-4 items-center justify-center rounded-full bg-bearish text-[9px] text-white">
+                    <span className="absolute -top-1 -right-2 flex size-3.5 items-center justify-center rounded bg-foreground text-[8px] text-background">
                       {unread}
                     </span>
                   ) : null}

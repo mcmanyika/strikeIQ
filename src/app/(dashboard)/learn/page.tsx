@@ -3,9 +3,9 @@ import { LEARN_TOPICS } from "@/lib/demo/learn";
 
 export default function LearnPage() {
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-6">
+    <div className="mx-auto w-full max-w-4xl space-y-4">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Learn</h1>
+        <h1 className="text-xl font-semibold tracking-tight">Learn</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Beginner-friendly lessons in plain English. Options can lose their
           entire premium.
@@ -17,7 +17,7 @@ export default function LearnPage() {
           <Link
             key={topic.id}
             href={`/learn#${topic.id}`}
-            className="rounded-2xl border border-border bg-card p-5 transition-colors hover:bg-accent/40"
+            className="rounded-lg border border-border bg-card p-5 transition-colors hover:bg-accent/40"
           >
             <div className="flex items-center justify-between gap-3">
               <h2 className="font-semibold">{topic.title}</h2>
@@ -35,7 +35,7 @@ export default function LearnPage() {
           <article
             key={topic.id}
             id={topic.id}
-            className="scroll-mt-24 rounded-2xl border border-border bg-card p-5"
+            className="scroll-mt-24 rounded-lg border border-border bg-card p-5"
           >
             <h2 className="text-xl font-semibold tracking-tight">
               {topic.title}

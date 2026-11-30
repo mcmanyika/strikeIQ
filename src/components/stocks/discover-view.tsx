@@ -18,7 +18,6 @@ import {
 } from "@/lib/demo/stocks";
 import { formatCurrency, formatPercent } from "@/lib/utils/format";
 import { useWatchlistStore } from "@/stores/watchlist-store";
-import { cn } from "@/lib/utils";
 import type { StockQuote } from "@/types";
 
 export function DiscoverView() {
@@ -83,41 +82,41 @@ export function DiscoverView() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-8">
+    <div className="mx-auto w-full max-w-5xl space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Discover</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Search stocks and add them to your watchlist in one tap.
+        <h1 className="text-xl font-semibold tracking-tight">Discover</h1>
+        <p className="mt-0.5 text-xs text-muted-foreground">
+          Search stocks and add them to your watchlist.
         </p>
       </div>
 
       <div className="relative">
-        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
         <Input
-          className="h-11 pl-9 pr-9"
-          placeholder="Search symbol or company name"
+          className="h-9 pl-8 pr-8 text-sm"
+          placeholder="Search symbol or company"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
         {query ? (
           <button
             type="button"
-            className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground"
+            className="absolute top-1/2 right-2.5 -translate-y-1/2 text-muted-foreground"
             onClick={() => setQuery("")}
             aria-label="Clear search"
           >
-            <X className="size-4" />
+            <X className="size-3.5" />
           </button>
         ) : null}
       </div>
 
       {query.trim() ? (
-        <section className="space-y-2">
-          <h2 className="text-sm font-medium text-muted-foreground">
-            Search results{searching ? "…" : ""}
+        <section className="space-y-1.5">
+          <h2 className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+            Results{searching ? "…" : ""}
           </h2>
           {searchError ? (
-            <p className="text-sm text-bearish">{searchError}</p>
+            <p className="text-xs text-muted-foreground">{searchError}</p>
           ) : results.length === 0 ? (
             <p className="text-sm text-muted-foreground">
               {DEMO_MODE
@@ -151,9 +150,9 @@ export function DiscoverView() {
             onToggle={toggleWatch}
             has={has}
           />
-          <section className="rounded-2xl border border-border bg-card p-4">
-            <h2 className="font-semibold">Upcoming earnings</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
+          <section className="rounded-lg border border-border bg-card px-3 py-2.5">
+            <h2 className="text-sm font-medium">Upcoming earnings</h2>
+            <p className="mt-1 text-xs text-muted-foreground">
               NVDA — In about 3 weeks (demo). Earnings can invalidate setups and
               inflate premiums.
             </p>
@@ -184,9 +183,11 @@ function Section({
   has: (symbol: string) => boolean;
 }) {
   return (
-    <section className="space-y-2">
-      <h2 className="text-sm font-medium text-muted-foreground">{title}</h2>
-      <div className="space-y-2">
+    <section className="space-y-1.5">
+      <h2 className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+        {title}
+      </h2>
+      <div className="space-y-1.5">
         {symbols.map((symbol) => (
           <ResultRow
             key={`${title}-${symbol}`}
@@ -214,39 +215,32 @@ function ResultRow({
   if (!quote || !assessment) return null;
 
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-border bg-card p-3">
+    <div className="flex items-center gap-2.5 rounded-lg border border-border bg-card px-3 py-2">
       <Link
         href={`/stock/${symbol}`}
-        className="flex min-w-0 flex-1 items-center gap-3"
+        className="flex min-w-0 flex-1 items-center gap-2.5"
       >
         <StockAvatar symbol={symbol} size="sm" />
         <div className="min-w-0">
-          <p className="truncate font-semibold">
-            {quote.symbol}{" "}
-            <span className="font-normal text-muted-foreground">
+          <p className="truncate text-sm font-medium">
+            {quote.symbol}
+            <span className="ml-1.5 font-normal text-muted-foreground">
               {quote.name}
             </span>
           </p>
-          <p className="text-sm tabular-nums">
-            {formatCurrency(quote.price)}{" "}
-            <span
-              className={cn(
-                quote.changePercent >= 0 ? "text-bullish" : "text-bearish",
-              )}
-            >
-              {formatPercent(quote.changePercent)}
-            </span>
+          <p className="text-xs tabular-nums text-muted-foreground">
+            {formatCurrency(quote.price)} {formatPercent(quote.changePercent)}
           </p>
         </div>
       </Link>
       <AssessmentBadge assessment={assessment.assessment} size="sm" />
       <Button
-        size="icon"
+        size="icon-xs"
         variant={watching ? "secondary" : "outline"}
         onClick={onToggle}
         aria-label={watching ? "Remove from watchlist" : "Add to watchlist"}
       >
-        {watching ? <X className="size-4" /> : <Plus className="size-4" />}
+        {watching ? <X className="size-3.5" /> : <Plus className="size-3.5" />}
       </Button>
     </div>
   );

@@ -58,8 +58,8 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-      <h1 className="text-2xl font-semibold tracking-tight">Create account</h1>
+    <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
+      <h1 className="text-xl font-semibold tracking-tight">Create account</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         {firebaseReady
           ? "Accounts are created with Firebase Authentication."

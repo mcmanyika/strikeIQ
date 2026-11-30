@@ -1,6 +1,5 @@
 "use client";
 
-import { FlaskConical } from "lucide-react";
 import { DEMO_MODE } from "@/config/app";
 
 export function DemoBanner() {
@@ -9,14 +8,9 @@ export function DemoBanner() {
   return (
     <div
       role="status"
-      className="flex items-center justify-center gap-2 border-b border-caution/30 bg-caution/15 px-3 py-1.5 text-xs text-caution sm:text-sm"
+      className="border-b border-border bg-muted px-3 py-1 text-center text-[11px] text-muted-foreground"
     >
-      <FlaskConical className="size-3.5 shrink-0" aria-hidden />
-      <span>
-        <strong className="font-medium">Demo Data</strong>
-        {" — "}
-        Prices, options, and signals are simulated for exploration.
-      </span>
+      Demo data — prices and signals are simulated
     </div>
   );
 }

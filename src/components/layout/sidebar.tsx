@@ -49,42 +49,42 @@ export function Sidebar() {
     <aside
       className={cn(
         "sticky top-0 hidden h-dvh flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] md:flex",
-        collapsed ? "w-[72px]" : "w-60",
+        collapsed ? "w-14" : "w-52",
       )}
     >
-      <div className="flex h-14 items-center justify-between px-3">
+      <div className="flex h-11 items-center justify-between px-2.5">
         <Logo
           href="/dashboard"
           showWordmark={!collapsed}
-          className={cn(collapsed && "justify-center w-full")}
+          className={cn(collapsed && "w-full justify-center")}
         />
         {!collapsed ? (
           <Button
             variant="ghost"
-            size="icon-sm"
+            size="icon-xs"
             onClick={toggleSidebar}
             aria-label="Collapse sidebar"
           >
-            <ChevronLeft className="size-4" />
+            <ChevronLeft className="size-3.5" />
           </Button>
         ) : null}
       </div>
 
       {collapsed ? (
-        <div className="px-2 pb-2">
+        <div className="px-1.5 pb-1">
           <Button
             variant="ghost"
-            size="icon"
+            size="icon-sm"
             className="w-full"
             onClick={toggleSidebar}
             aria-label="Expand sidebar"
           >
-            <ChevronRight className="size-4" />
+            <ChevronRight className="size-3.5" />
           </Button>
         </div>
       ) : null}
 
-      <nav className="flex flex-1 flex-col gap-1 px-2 py-2">
+      <nav className="flex flex-1 flex-col gap-0.5 px-1.5 py-1">
         {NAV_PRIMARY.map((item) => {
           const Icon = iconMap[item.icon];
           const active =
@@ -94,7 +94,7 @@ export function Sidebar() {
               key={item.href}
               href={item.href}
               className={cn(
-                "relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
+                "relative flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors",
                 active
                   ? "bg-sidebar-accent text-sidebar-accent-foreground"
                   : "text-muted-foreground hover:bg-sidebar-accent/70 hover:text-foreground",
@@ -102,13 +102,13 @@ export function Sidebar() {
               )}
               title={item.label}
             >
-              <Icon className="size-5 shrink-0" />
+              <Icon className="size-4 shrink-0" />
               {!collapsed ? <span>{item.label}</span> : null}
               {item.href === "/alerts" && unread > 0 ? (
                 <span
                   className={cn(
-                    "rounded-full bg-bearish px-1.5 text-[10px] font-semibold text-white",
-                    collapsed ? "absolute top-1.5 right-1.5" : "ml-auto",
+                    "rounded bg-foreground px-1 text-[10px] font-medium text-background",
+                    collapsed ? "absolute top-1 right-1" : "ml-auto",
                   )}
                 >
                   {unread}
@@ -118,7 +118,7 @@ export function Sidebar() {
           );
         })}
 
-        <div className="my-3 border-t border-sidebar-border" />
+        <div className="my-2 border-t border-sidebar-border" />
 
         {NAV_SECONDARY.map((item) => {
           const Icon = secondaryIcons[item.href] ?? Settings;
@@ -129,7 +129,7 @@ export function Sidebar() {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
+                "flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors",
                 active
                   ? "bg-sidebar-accent text-sidebar-accent-foreground"
                   : "text-muted-foreground hover:bg-sidebar-accent/70 hover:text-foreground",
@@ -137,7 +137,7 @@ export function Sidebar() {
               )}
               title={item.label}
             >
-              <Icon className="size-5 shrink-0" />
+              <Icon className="size-4 shrink-0" />
               {!collapsed ? <span>{item.label}</span> : null}
             </Link>
           );

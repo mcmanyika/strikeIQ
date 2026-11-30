@@ -18,67 +18,70 @@ export default function PaperTradingPage() {
   const closed = positions.filter((p) => p.status === "closed");
 
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-6">
+    <div className="mx-auto w-full max-w-4xl space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">
+          <h1 className="text-xl font-semibold tracking-tight">
             Paper trading
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Simulated options practice. Clearly labeled — not real investment
-            returns.
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            Simulated practice — not real investment returns.
           </p>
         </div>
         <Button
+          size="sm"
           variant="outline"
           onClick={() => {
             reset();
             toast.message("Paper account reset to $10,000");
           }}
         >
-          Reset account
+          Reset
         </Button>
       </div>
 
-      <div className="rounded-2xl border border-caution/30 bg-caution/10 p-4 text-sm">
-        All positions are <strong>SIMULATED</strong>. Performance here is not
-        actual investment performance.
+      <div className="rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
+        All positions are <span className="font-medium text-foreground">SIMULATED</span>.
       </div>
 
-      <div className="rounded-2xl border border-border bg-card p-5">
-        <p className="text-sm text-muted-foreground">Virtual balance</p>
-        <p className="mt-1 text-3xl font-semibold tabular-nums">
+      <div className="rounded-lg border border-border bg-card px-3 py-2.5">
+        <p className="text-[11px] text-muted-foreground">Virtual balance</p>
+        <p className="mt-0.5 text-xl font-semibold tabular-nums">
           {formatCurrency(balance)}
         </p>
       </div>
 
       <section>
-        <h2 className="mb-3 font-semibold">Open positions</h2>
+        <h2 className="mb-2 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+          Open
+        </h2>
         {open.length === 0 ? (
           <EmptyState
             title="No open simulated positions"
             description="Explore options on a stock page and open a paper trade."
             action={
-              <Button render={<Link href="/discover" />}>Find a stock</Button>
+              <Button size="sm" render={<Link href="/discover" />}>
+                Find a stock
+              </Button>
             }
           />
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-1.5">
             {open.map((p) => (
               <div
                 key={p.id}
-                className="rounded-2xl border border-border bg-card p-4"
+                className="rounded-lg border border-border bg-card px-3 py-2.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="font-semibold">
+                    <p className="text-sm font-medium">
                       {p.symbol} {p.type} {formatCurrency(p.strike)}
                     </p>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-xs text-muted-foreground">
                       {p.contracts} contract{p.contracts === 1 ? "" : "s"} · entry{" "}
                       {p.entryPrice.toFixed(2)} · exp {formatDate(p.expiration)}
                     </p>
-                    <span className="mt-2 inline-block rounded-full bg-caution/15 px-2 py-0.5 text-[10px] font-semibold text-caution">
+                    <span className="mt-1 inline-block rounded border border-border px-1.5 py-0.5 text-[10px] text-muted-foreground">
                       {p.label}
                     </span>
                   </div>
@@ -90,7 +93,7 @@ export default function PaperTradingPage() {
                       toast.success("Simulated position closed");
                     }}
                   >
-                    Close (sim)
+                    Close
                   </Button>
                 </div>
               </div>
@@ -101,8 +104,10 @@ export default function PaperTradingPage() {
 
       {closed.length > 0 ? (
         <section>
-          <h2 className="mb-3 font-semibold">Trade history</h2>
-          <div className="space-y-2">
+          <h2 className="mb-2 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+            History
+          </h2>
+          <div className="divide-y divide-border rounded-lg border border-border bg-card">
             {closed.map((p) => {
               const pnl =
                 ((p.exitPrice ?? 0) - p.entryPrice) *
@@ -111,15 +116,15 @@ export default function PaperTradingPage() {
               return (
                 <div
                   key={p.id}
-                  className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 text-sm"
+                  className="flex items-center justify-between px-3 py-2 text-xs"
                 >
-                  <span>
-                    {p.symbol} {p.type} {p.strike} · SIMULATED
+                  <span className="text-muted-foreground">
+                    {p.symbol} {p.type} {p.strike}
                   </span>
                   <span
                     className={cn(
                       "font-medium tabular-nums",
-                      pnl >= 0 ? "text-bullish" : "text-bearish",
+                      pnl >= 0 ? "text-foreground" : "text-muted-foreground",
                     )}
                   >
                     {formatCurrency(pnl, { signed: true })}

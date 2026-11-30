@@ -13,12 +13,12 @@ export function Logo({
   return (
     <Link
       href={href}
-      className={cn("inline-flex items-center gap-2 font-semibold tracking-tight", className)}
+      className={cn("inline-flex items-center gap-1.5 font-semibold tracking-tight", className)}
     >
-      <span className="flex size-8 items-center justify-center rounded-lg bg-foreground text-background">
+      <span className="flex size-6 items-center justify-center rounded-md bg-foreground text-background">
         <svg
           viewBox="0 0 24 24"
-          className="size-4"
+          className="size-3"
           fill="none"
           stroke="currentColor"
           strokeWidth="2.5"
@@ -28,7 +28,7 @@ export function Logo({
           <path d="M16 4 H20 V8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </span>
-      {showWordmark ? <span className="text-lg">StrikeIQ</span> : null}
+      {showWordmark ? <span className="text-sm">StrikeIQ</span> : null}
     </Link>
   );
 }

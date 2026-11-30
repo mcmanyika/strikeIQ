@@ -22,12 +22,12 @@ export default function AlertsPage() {
   const markAllRead = useAlertsStore((s) => s.markAllRead);
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-6">
+    <div className="mx-auto w-full max-w-3xl space-y-4">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Alerts</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Concise updates — review analysis and risks before acting.
+          <h1 className="text-xl font-semibold tracking-tight">Alerts</h1>
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            Concise updates — review analysis before acting.
           </p>
         </div>
         {alerts.some((a) => !a.read) ? (
@@ -39,12 +39,12 @@ export default function AlertsPage() {
 
       {alerts.length === 0 ? (
         <EmptyState
-          icon={<Bell className="size-8" />}
+          icon={<Bell className="size-6" />}
           title="No alerts yet"
           description="When setups change on your watchlist, they'll show up here."
         />
       ) : (
-        <div className="space-y-3">
+        <div className="divide-y divide-border rounded-lg border border-border bg-card">
           {alerts.map((alert) => {
             const assessment = guessAssessment(alert.title);
             return (
@@ -53,19 +53,17 @@ export default function AlertsPage() {
                 type="button"
                 onClick={() => markRead(alert.id)}
                 className={cn(
-                  "w-full rounded-2xl border p-4 text-left transition-colors",
-                  alert.read
-                    ? "border-border bg-card"
-                    : "border-foreground/20 bg-accent/40",
+                  "w-full px-3 py-2.5 text-left transition-colors hover:bg-muted/40",
+                  !alert.read && "bg-muted/30",
                 )}
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <p className="font-semibold">{alert.title}</p>
-                    <p className="mt-1 text-sm text-muted-foreground">
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium">{alert.title}</p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
                       {alert.body}
                     </p>
-                    <p className="mt-2 text-xs text-muted-foreground">
+                    <p className="mt-1 text-[11px] text-muted-foreground">
                       {formatDateTime(alert.createdAt)}
                       {alert.isDemo ? " · Demo" : ""}
                     </p>

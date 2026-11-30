@@ -32,7 +32,7 @@ export function DashboardHeader() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
-      <div className="flex h-14 items-center justify-between gap-3 px-4 md:px-6">
+      <div className="flex h-11 items-center justify-between gap-3 px-3 md:px-5">
         <div className="flex items-center gap-3 md:hidden">
           <Logo href="/dashboard" />
         </div>
@@ -62,7 +62,7 @@ export function DashboardHeader() {
           >
             <Bell className="size-4" />
             {unread > 0 ? (
-              <span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-bearish" />
+              <span className="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-foreground" />
             ) : null}
           </Link>
           <Link href="/profile" className="ml-1">

@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 
 export function Sparkline({
   data,
-  positive,
   className,
   width = 72,
   height = 28,
@@ -33,7 +32,7 @@ export function Sparkline({
     })
     .join(" ");
 
-  const stroke = positive === false ? "var(--bearish)" : positive ? "var(--bullish)" : "var(--muted-foreground)";
+  const stroke = "var(--muted-foreground)";
 
   return (
     <svg

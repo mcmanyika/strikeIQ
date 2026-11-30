@@ -65,7 +65,7 @@ function ChoiceCard({
       type="button"
       onClick={onClick}
       className={cn(
-        "w-full rounded-2xl border px-4 py-3 text-left transition-colors",
+        "w-full rounded-lg border px-4 py-3 text-left transition-colors",
         selected
           ? "border-foreground bg-accent"
           : "border-border bg-card hover:bg-accent/50",
@@ -283,7 +283,7 @@ export function OnboardingWizard() {
   const current = steps[step];
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+    <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
       <div className="mb-6 flex items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">
           Step {step + 1} of {steps.length}

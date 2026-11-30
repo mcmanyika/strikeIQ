@@ -12,7 +12,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
         <Sidebar />
         <div className="flex min-w-0 flex-1 flex-col">
           <DashboardHeader />
-          <main className="flex-1 px-4 py-5 pb-24 md:px-6 md:pb-8">
+          <main className="flex-1 px-3 py-3 pb-20 md:px-5 md:py-4 md:pb-6">
             {children}
           </main>
           <MobileNav />

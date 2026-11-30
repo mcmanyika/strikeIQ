@@ -47,31 +47,31 @@ export function StockCard({
     e.preventDefault();
     e.stopPropagation();
     remove(symbol);
-    toast.success(`Removed ${symbol.toUpperCase()} from watchlist`);
+    toast.success(`Removed ${symbol.toUpperCase()}`);
   }
 
   if (error) {
     return (
       <div
         className={cn(
-          "relative rounded-2xl border border-border bg-card p-4 text-sm text-muted-foreground",
+          "relative rounded-lg border border-border bg-card px-3 py-2.5 text-xs text-muted-foreground",
           className,
         )}
       >
         <div className="flex items-start justify-between gap-2">
           <div>
             <p className="font-medium text-foreground">{symbol}</p>
-            <p className="mt-1">{error}</p>
+            <p className="mt-0.5 line-clamp-2">{error}</p>
           </div>
           {showRemove ? (
             <Button
               type="button"
               variant="ghost"
-              size="icon-sm"
-              aria-label={`Remove ${symbol} from watchlist`}
+              size="icon-xs"
+              aria-label={`Remove ${symbol}`}
               onClick={handleRemove}
             >
-              <X className="size-4" />
+              <X className="size-3.5" />
             </Button>
           ) : null}
         </div>
@@ -83,32 +83,17 @@ export function StockCard({
     return (
       <div
         className={cn(
-          "relative h-[120px] animate-pulse rounded-2xl border border-border bg-card",
+          "relative h-16 animate-pulse rounded-lg border border-border bg-card",
           className,
         )}
-      >
-        {showRemove ? (
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            className="absolute top-2 right-2"
-            aria-label={`Remove ${symbol} from watchlist`}
-            onClick={handleRemove}
-          >
-            <X className="size-4" />
-          </Button>
-        ) : null}
-      </div>
+      />
     );
   }
-
-  const positive = quote.changePercent >= 0;
 
   return (
     <div
       className={cn(
-        "relative rounded-2xl border border-border bg-card transition-colors hover:bg-accent/40",
+        "relative rounded-lg border border-border bg-card transition-colors hover:bg-muted/40",
         className,
       )}
     >
@@ -116,67 +101,51 @@ export function StockCard({
         <Button
           type="button"
           variant="ghost"
-          size="icon-sm"
-          className="absolute top-2 right-2 z-10"
-          aria-label={`Remove ${symbol} from watchlist`}
+          size="icon-xs"
+          className="absolute top-1.5 right-1.5 z-10"
+          aria-label={`Remove ${symbol}`}
           onClick={handleRemove}
         >
-          <X className="size-4" />
+          <X className="size-3.5" />
         </Button>
       ) : null}
 
       <Link
         href={`/stock/${symbol}`}
-        className="block rounded-2xl p-4 pr-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="block rounded-lg px-3 py-2.5 pr-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <div className="flex items-start gap-3">
-          <StockAvatar symbol={symbol} />
+        <div className="flex items-center gap-2.5">
+          <StockAvatar symbol={symbol} size="sm" />
           <div className="min-w-0 flex-1">
-            <div className="flex items-start justify-between gap-2">
+            <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <p className="truncate font-semibold tracking-tight">
-                  {quote.name}
-                  <span className="ml-1.5 font-medium text-muted-foreground">
-                    {quote.symbol}
+                <p className="truncate text-sm font-medium">
+                  {quote.symbol}
+                  <span className="ml-1.5 font-normal text-muted-foreground">
+                    {quote.name}
                   </span>
                 </p>
-                <p className="mt-0.5 text-lg font-semibold tabular-nums">
-                  {formatCurrency(quote.price)}
-                  <span
-                    className={cn(
-                      "ml-2 text-sm font-medium",
-                      positive ? "text-bullish" : "text-bearish",
-                    )}
-                  >
+                <p className="mt-0.5 text-sm tabular-nums">
+                  <span className="font-semibold">
+                    {formatCurrency(quote.price)}
+                  </span>
+                  <span className="ml-1.5 text-xs text-muted-foreground">
                     {formatPercent(quote.changePercent)}
                   </span>
                 </p>
               </div>
-              {sparkline.length > 0 ? (
-                <Sparkline data={sparkline} positive={positive} />
-              ) : null}
+              <div className="flex items-center gap-2">
+                {sparkline.length > 0 ? (
+                  <Sparkline data={sparkline} width={56} height={22} />
+                ) : null}
+                <AssessmentBadge assessment={assessment.assessment} size="sm" />
+              </div>
             </div>
-
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <AssessmentBadge assessment={assessment.assessment} size="sm" />
-              <span className="text-sm text-muted-foreground">
-                {assessment.summary}
-              </span>
-            </div>
-
-            <div className="mt-3 flex items-center gap-2 text-[11px] text-muted-foreground">
-              <span className="inline-flex items-center gap-1">
-                <span
-                  className={cn(
-                    "size-1.5 rounded-full",
-                    quote.isDemo ? "bg-caution" : "bg-bullish",
-                  )}
-                />
-                {quote.isDemo ? "Demo" : "Live"}
-              </span>
-              <span aria-hidden>·</span>
-              <span>Updated {formatRelativeTime(quote.updatedAt, nowMs)}</span>
-            </div>
+            <p className="mt-1 truncate text-xs text-muted-foreground">
+              {assessment.summary}
+              <span className="mx-1.5 text-border">·</span>
+              {formatRelativeTime(quote.updatedAt, nowMs)}
+            </p>
           </div>
         </div>
       </Link>

@@ -38,15 +38,15 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-6">
+    <div className="mx-auto w-full max-w-2xl space-y-4">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
+        <h1 className="text-xl font-semibold tracking-tight">Settings</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Preferences are stored locally in demo mode.
         </p>
       </div>
 
-      <section className="rounded-2xl border border-border bg-card p-5">
+      <section className="rounded-lg border border-border bg-card p-5">
         <h2 className="font-semibold">Appearance</h2>
         <div className="mt-4 flex gap-2">
           <Button
@@ -67,7 +67,7 @@ export default function SettingsPage() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-border bg-card p-5">
+      <section className="rounded-lg border border-border bg-card p-5">
         <h2 className="font-semibold">Notifications</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Quiet hours and push delivery arrive with Firebase Cloud Messaging in
@@ -92,7 +92,7 @@ export default function SettingsPage() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-border bg-card p-5">
+      <section className="rounded-lg border border-border bg-card p-5">
         <h2 className="font-semibold">Privacy & account</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           Account deletion and privacy controls will sync with Firebase Auth /

@@ -76,7 +76,7 @@ export function PnLCalculator({
   const zeroY = height / 2;
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
+    <div className="rounded-lg border border-border bg-card p-5">
       <h2 className="text-lg font-semibold">Profit & loss calculator</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Expiration payoff for a purchased {type}. Pre-expiration values can
@@ -182,7 +182,7 @@ export function PnLCalculator({
           <polyline
             fill="none"
             stroke="currentColor"
-            className="text-bullish"
+            className="text-foreground"
             strokeWidth="2"
             points={points}
           />
@@ -205,13 +205,13 @@ function Metric({
   tone?: "up" | "down";
 }) {
   return (
-    <div className="rounded-xl bg-muted/40 p-3">
-      <p className="text-xs text-muted-foreground">{label}</p>
+    <div className="rounded-md bg-muted/40 px-2.5 py-2">
+      <p className="text-[11px] text-muted-foreground">{label}</p>
       <p
         className={cn(
-          "mt-1 font-semibold tabular-nums",
-          tone === "up" && "text-bullish",
-          tone === "down" && "text-bearish",
+          "mt-0.5 text-sm font-semibold tabular-nums",
+          tone === "up" && "text-foreground",
+          tone === "down" && "text-muted-foreground",
         )}
       >
         {value}

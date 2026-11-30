@@ -50,14 +50,14 @@ export function PriceChart({
     if (!containerRef.current) return;
 
     const chart = createChart(containerRef.current, {
-      height: 280,
+      height: 220,
       layout: {
         background: { type: ColorType.Solid, color: "transparent" },
-        textColor: "#94a3b8",
+        textColor: "#737373",
       },
       grid: {
-        vertLines: { color: "rgba(148,163,184,0.08)" },
-        horzLines: { color: "rgba(148,163,184,0.08)" },
+        vertLines: { color: "rgba(115,115,115,0.08)" },
+        horzLines: { color: "rgba(115,115,115,0.08)" },
       },
       rightPriceScale: { borderVisible: false },
       timeScale: { borderVisible: false },
@@ -119,7 +119,7 @@ export function PriceChart({
 
     if (mode === "line") {
       const series = chart.addSeries(LineSeries, {
-        color: "#16a34a",
+        color: "#a3a3a3",
         lineWidth: 2,
       });
       const data: LineData[] = bars.map((b) => ({
@@ -130,11 +130,11 @@ export function PriceChart({
       seriesRef.current = series;
     } else {
       const series = chart.addSeries(CandlestickSeries, {
-        upColor: "#16a34a",
-        downColor: "#dc2626",
+        upColor: "#f5f5f5",
+        downColor: "#525252",
         borderVisible: false,
-        wickUpColor: "#16a34a",
-        wickDownColor: "#dc2626",
+        wickUpColor: "#a3a3a3",
+        wickDownColor: "#737373",
       });
       const data: CandlestickData[] = bars.map((b) => ({
         time: b.time as Time,
@@ -151,16 +151,16 @@ export function PriceChart({
   }, [bars, mode]);
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-4">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex gap-1">
+    <div className="rounded-lg border border-border bg-card p-3">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex gap-0.5">
           {RANGES.map((r) => (
             <button
               key={r.key}
               type="button"
               onClick={() => setRange(r.key)}
               className={cn(
-                "rounded-lg px-2.5 py-1.5 text-xs font-medium",
+                "rounded-md px-2 py-1 text-[11px] font-medium",
                 range === r.key
                   ? "bg-foreground text-background"
                   : "text-muted-foreground hover:bg-muted",

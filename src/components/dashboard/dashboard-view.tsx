@@ -20,7 +20,6 @@ import { getGreeting } from "@/lib/market-data/market-status";
 import { formatCurrency, formatPercent } from "@/lib/utils/format";
 import { useAuthStore } from "@/stores/auth-store";
 import { useWatchlistStore } from "@/stores/watchlist-store";
-import { cn } from "@/lib/utils";
 
 type SortKey = "strength" | "alpha" | "movement" | "updated";
 
@@ -86,35 +85,30 @@ export function DashboardView() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-8">
+    <div className="mx-auto w-full max-w-5xl space-y-5">
       <section>
-        <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
+        <h1 className="text-xl font-semibold tracking-tight">
           {greeting}
-          {user?.displayName ? `, ${user.displayName.split(" ")[0]}` : ""}.
+          {user?.displayName ? `, ${user.displayName.split(" ")[0]}` : ""}
         </h1>
       </section>
 
       <section>
-        <h2 className="mb-3 text-sm font-medium text-muted-foreground">
-          Market overview
+        <h2 className="mb-2 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+          Market
         </h2>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
           {overview.map((idx) => (
             <div
               key={idx.symbol}
-              className="rounded-2xl border border-border bg-card p-3"
+              className="rounded-lg border border-border bg-card px-3 py-2"
             >
-              <p className="text-xs text-muted-foreground">{idx.name}</p>
-              <p className="mt-1 text-lg font-semibold tabular-nums">
+              <p className="text-[11px] text-muted-foreground">{idx.name}</p>
+              <p className="mt-0.5 text-sm font-semibold tabular-nums">
                 {formatCurrency(idx.price, { compact: true })}
-              </p>
-              <p
-                className={cn(
-                  "text-sm font-medium tabular-nums",
-                  idx.changePercent >= 0 ? "text-bullish" : "text-bearish",
-                )}
-              >
-                {formatPercent(idx.changePercent)}
+                <span className="ml-1.5 text-[11px] font-normal text-muted-foreground">
+                  {formatPercent(idx.changePercent)}
+                </span>
               </p>
             </div>
           ))}
@@ -122,24 +116,23 @@ export function DashboardView() {
       </section>
 
       <section>
-        <h2 className="mb-3 text-sm font-medium text-muted-foreground">
-          Opportunity summary
+        <h2 className="mb-2 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+          Setups
         </h2>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-2">
           {[
-            { label: "CALL setups", count: counts.call, assessment: "CALL" as const },
-            { label: "PUT setups", count: counts.put, assessment: "PUT" as const },
+            { label: "CALL", count: counts.call, assessment: "CALL" as const },
+            { label: "PUT", count: counts.put, assessment: "PUT" as const },
             { label: "WAIT", count: counts.wait, assessment: "WAIT" as const },
           ].map((card) => (
             <div
               key={card.label}
-              className="rounded-2xl border border-border bg-card p-4"
+              className="rounded-lg border border-border bg-card px-3 py-2"
             >
-              <AssessmentBadge assessment={card.assessment} size="sm" />
-              <p className="mt-3 text-3xl font-semibold tabular-nums">
-                {card.count}
-              </p>
-              <p className="text-xs text-muted-foreground">{card.label}</p>
+              <div className="flex items-center justify-between gap-2">
+                <AssessmentBadge assessment={card.assessment} size="sm" />
+                <p className="text-lg font-semibold tabular-nums">{card.count}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -147,22 +140,24 @@ export function DashboardView() {
 
       {topOpportunities.length > 0 ? (
         <section>
-          <h2 className="mb-3 text-sm font-medium text-muted-foreground">
-            Top opportunities
+          <h2 className="mb-2 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+            Top
           </h2>
-          <div className="space-y-2">
+          <div className="divide-y divide-border rounded-lg border border-border bg-card">
             {topOpportunities.map((row) => (
               <Link
                 key={row.symbol}
                 href={`/stock/${row.symbol}`}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4 transition-colors hover:bg-accent/40"
+                className="flex items-center justify-between gap-3 px-3 py-2.5 transition-colors hover:bg-muted/40"
               >
-                <div>
-                  <p className="font-semibold">
-                    {row.quote?.name ?? row.symbol}{" "}
-                    <span className="text-muted-foreground">{row.symbol}</span>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium">
+                    {row.symbol}
+                    <span className="ml-1.5 font-normal text-muted-foreground">
+                      {row.quote?.name}
+                    </span>
                   </p>
-                  <p className="mt-0.5 text-sm text-muted-foreground">
+                  <p className="truncate text-xs text-muted-foreground">
                     {row.assessment?.summary}
                   </p>
                 </div>
@@ -179,11 +174,13 @@ export function DashboardView() {
       ) : null}
 
       <section>
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-sm font-medium text-muted-foreground">Watchlist</h2>
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+            Watchlist
+          </h2>
           <div className="flex items-center gap-2">
             <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
-              <SelectTrigger className="w-[160px]">
+              <SelectTrigger size="sm" className="w-[140px]">
                 <SelectValue placeholder="Sort by" />
               </SelectTrigger>
               <SelectContent>
@@ -193,15 +190,15 @@ export function DashboardView() {
                 <SelectItem value="updated">Recently updated</SelectItem>
               </SelectContent>
             </Select>
-            <Button render={<Link href="/discover" />}>
-              <Plus className="size-4" />
-              Add Stock
+            <Button size="sm" render={<Link href="/discover" />}>
+              <Plus className="size-3.5" />
+              Add
             </Button>
           </div>
         </div>
 
         {error ? (
-          <p className="mb-3 text-sm text-bearish">{error}</p>
+          <p className="mb-2 text-xs text-muted-foreground">{error}</p>
         ) : null}
 
         {symbols.length === 0 ? (
@@ -222,7 +219,7 @@ export function DashboardView() {
             ))}
           </div>
         ) : (
-          <div className="grid gap-3">
+          <div className="grid gap-1.5">
             {sortedRows.map((row) => (
               <StockCard
                 key={row.symbol}
@@ -232,7 +229,6 @@ export function DashboardView() {
                 error={row.error}
               />
             ))}
-            {/* Keep store order symbols that haven't returned yet */}
             {loading
               ? symbols
                   .filter((s) => !bySymbol.has(s))
