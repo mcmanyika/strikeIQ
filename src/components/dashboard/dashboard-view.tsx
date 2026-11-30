@@ -28,7 +28,7 @@ export function DashboardView() {
   const user = useAuthStore((s) => s.user);
   const items = useWatchlistStore((s) => s.items);
   const symbols = useMemo(() => items.map((i) => i.symbol), [items]);
-  const { rows, bySymbol, loading, error, mode } = useWatchlistData(symbols);
+  const { rows, bySymbol, loading, error } = useWatchlistData(symbols);
   const [sort, setSort] = useState<SortKey>("strength");
   const [greeting, setGreeting] = useState("Hello");
   const overview = getDemoMarketOverview();
@@ -92,10 +92,6 @@ export function DashboardView() {
           {greeting}
           {user?.displayName ? `, ${user.displayName.split(" ")[0]}` : ""}.
         </h1>
-        <p className="mt-1 text-muted-foreground">
-          Here is what your watchlist is telling you.
-          {mode === "live" ? " Live quotes load one-by-one to respect API limits." : ""}
-        </p>
       </section>
 
       <section>
@@ -123,12 +119,6 @@ export function DashboardView() {
             </div>
           ))}
         </div>
-        {mode === "live" ? (
-          <p className="mt-2 text-xs text-muted-foreground">
-            Index strip is still demo reference data until a broad-market feed is
-            connected.
-          </p>
-        ) : null}
       </section>
 
       <section>

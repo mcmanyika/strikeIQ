@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Logo } from "@/components/shared/logo";
+import {
+  MarketingFooter,
+  MarketingHeader,
+} from "@/components/marketing/marketing-shell";
 import { Button } from "@/components/ui/button";
 import { SUBSCRIPTION_TIERS } from "@/config/app";
 
@@ -13,15 +16,7 @@ export const metadata: Metadata = {
 export default function PricingPage() {
   return (
     <div className="min-h-dvh bg-background text-foreground">
-      <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-5">
-        <Logo />
-        <div className="flex items-center gap-2">
-          <Button variant="ghost" render={<Link href="/login" />}>
-            Log in
-          </Button>
-          <Button render={<Link href="/register" />}>Get Started Free</Button>
-        </div>
-      </header>
+      <MarketingHeader />
 
       <main className="mx-auto w-full max-w-5xl px-4 pb-20 pt-10 md:pt-16">
         <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">
@@ -84,22 +79,7 @@ export default function PricingPage() {
         </p>
       </main>
 
-      <footer className="border-t border-border">
-        <div className="mx-auto flex w-full max-w-5xl flex-wrap gap-5 px-4 py-8 text-sm text-muted-foreground">
-          <Link href="/" className="hover:text-foreground">
-            Home
-          </Link>
-          <Link href="/privacy" className="hover:text-foreground">
-            Privacy
-          </Link>
-          <Link href="/terms" className="hover:text-foreground">
-            Terms
-          </Link>
-          <Link href="/risk-disclosure" className="hover:text-foreground">
-            Risk disclosure
-          </Link>
-        </div>
-      </footer>
+      <MarketingFooter />
     </div>
   );
 }
