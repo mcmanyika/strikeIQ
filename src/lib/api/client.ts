@@ -45,7 +45,7 @@ export function fetchMarketAssessment(symbol: string) {
   return getJson<{
     quote: StockQuote;
     assessment: StockAssessment;
-    mode: "demo" | "live";
+    mode: "live";
   }>(`/api/market/assessment?symbol=${encodeURIComponent(symbol)}`);
 }
 
@@ -61,7 +61,7 @@ export function fetchAnalysis(symbol: string, experience?: string | null) {
     indicators?: IndicatorSnapshot | null;
     optionsActivity?: OptionsActivitySummary | null;
     risk?: RiskAssessment | null;
-    mode: "demo" | "live";
+    mode: "live";
   }>(`/api/analysis/${encodeURIComponent(symbol)}${qs ? `?${qs}` : ""}`);
 }
 
@@ -78,7 +78,7 @@ export function fetchOptions(params: {
     holding: params.holding,
     risk: params.risk,
   });
-  return getJson<{ contracts: RankedContract[]; mode: "demo" | "live" }>(
+  return getJson<{ contracts: RankedContract[]; mode: "live" }>(
     `/api/options/${encodeURIComponent(params.symbol)}?${qs}`,
   );
 }
@@ -87,7 +87,7 @@ export function fetchProviderHealth() {
   return getJson<{
     ok: boolean;
     providers: {
-      mode: "demo" | "live";
+      mode: "live";
       marketData: boolean;
       optionsData: boolean;
       news: boolean;

@@ -13,9 +13,7 @@ import {
   type Time,
 } from "lightweight-charts";
 import { Button } from "@/components/ui/button";
-import { DEMO_MODE } from "@/config/app";
 import { fetchBars } from "@/lib/api/client";
-import { getDemoBars } from "@/lib/demo/stocks";
 import { cn } from "@/lib/utils";
 import type { ChartRange, PriceBar } from "@/types";
 
@@ -39,7 +37,6 @@ function clampHeight(value: number) {
 export function PriceChart({
   symbol,
   bars: initialBars,
-  isDemo,
 }: {
   symbol: string;
   bars?: PriceBar[];
@@ -123,11 +120,6 @@ export function PriceChart({
     async function load() {
       setError(null);
       try {
-        if (DEMO_MODE || isDemo) {
-          const next = getDemoBars(symbol, range);
-          if (!cancelled) setBars(next);
-          return;
-        }
         const res = await fetchBars(symbol, range);
         if (!cancelled) setBars(res.bars);
       } catch (err) {
@@ -142,7 +134,7 @@ export function PriceChart({
     return () => {
       cancelled = true;
     };
-  }, [symbol, range, isDemo]);
+  }, [symbol, range]);
 
   useEffect(() => {
     const chart = chartRef.current;
@@ -281,11 +273,7 @@ export function PriceChart({
         <span className="h-0.5 w-8 rounded-full bg-border" aria-hidden />
       </button>
       <p className="mt-1 text-[11px] text-muted-foreground">
-        {error
-          ? error
-          : DEMO_MODE || isDemo
-            ? "Demo chart data — not a live market feed."
-            : "Live market bars via configured provider."}
+        {error ? error : "Live market bars via configured provider."}
       </p>
     </div>
   );

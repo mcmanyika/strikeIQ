@@ -55,7 +55,7 @@ export function LandingPage() {
               <ArrowRight className="size-3.5" />
             </Button>
             <Button variant="outline" render={<Link href="/login" />}>
-              Explore Demo
+              Sign in
             </Button>
           </div>
         </div>
@@ -63,7 +63,7 @@ export function LandingPage() {
         <div className="mt-10 overflow-hidden rounded-lg border border-border bg-card animate-in fade-in slide-in-from-bottom-2 duration-300">
           <div className="flex items-center justify-between border-b border-border px-3 py-2">
             <p className="text-xs text-muted-foreground">Watchlist</p>
-            <p className="text-[11px] text-muted-foreground">Demo</p>
+            <p className="text-[11px] text-muted-foreground">Example</p>
           </div>
           <ul>
             {previewRows.map((row, i) => (

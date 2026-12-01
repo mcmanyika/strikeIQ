@@ -1,13 +1,11 @@
 import {
   getAiProvider,
-  getDataMode,
   getMarketProvider,
   getNewsProvider,
 } from "@/lib/providers/registry";
 import { assessFromMarket } from "@/lib/signal-engine/from-market";
 import { earningsHintFromNews } from "@/lib/signal-engine/context-modules";
 import { loadOptionsActivitySummary } from "@/lib/options-data/activity-summary";
-import { getDemoAssessment, getDemoQuote } from "@/lib/demo/stocks";
 import { jsonError, symbolParamSchema } from "@/lib/validation/api";
 import type { RiskAssessment } from "@/types";
 
@@ -54,42 +52,6 @@ export async function GET(
       : "beginner";
 
   try {
-    if (getDataMode() === "demo") {
-      const assessment = getDemoAssessment(symbol);
-      const quote = getDemoQuote(symbol);
-      if (!assessment || !quote) {
-        return jsonError("Symbol not in demo universe", 404);
-      }
-      const [news, optionsActivity] = await Promise.all([
-        getNewsProvider().getHeadlines(symbol, 5),
-        loadOptionsActivitySummary(symbol),
-      ]);
-      const explanation = await getAiProvider().explain({
-        quote,
-        assessment,
-        news,
-        experienceLevel,
-        optionsActivity,
-        earningsHint: earningsHintFromNews(news),
-      });
-      const earningsHint = earningsHintFromNews(news);
-      return Response.json({
-        quote,
-        assessment,
-        explanation,
-        news,
-        indicators: null,
-        optionsActivity,
-        risk: buildRisk({
-          indicators: null,
-          price: quote.price,
-          earningsHint,
-          conflicting: assessment.assessment === "WAIT",
-        }),
-        mode: "demo",
-      });
-    }
-
     const market = getMarketProvider();
     const quote = await market.getQuote(symbol);
     if (!quote) return jsonError("Quote not found", 404);

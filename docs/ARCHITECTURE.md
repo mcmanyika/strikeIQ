@@ -65,7 +65,7 @@ All external data flows through interfaces under `src/lib/*`:
 - `AiAnalysisProvider` — structured explanations (Zod-validated)
 - `NotificationProvider` — FCM / email adapters
 
-`DEMO_MODE=true` selects demo implementations. Live mode requires keys and never silently falls back to mock on failure.
+Live providers only. Missing API keys throw; there is no silent mock fallback.
 
 ## Signal engine
 
@@ -93,9 +93,8 @@ WAIT when conflict, stale data, uncertainty, illiquidity, or risk triggers fire.
 - Firestore rules: users own their subcollections
 - Audit logs for sensitive admin actions
 
-## Demo mode contract
+## Data contract
 
-- Deterministic data for sample symbols: AAL, TSLA, NVDA, AAPL, AMD, SPY, QQQ
-- Persistent **Demo Data** indicator in UI
+- Live quotes, bars, options, news, and AI explanations only
 - Never fabricate live provider success
 - Never substitute mock when live calls fail

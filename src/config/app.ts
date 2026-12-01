@@ -4,16 +4,12 @@ export const APP_NAME = "StrikeIQ";
 export const APP_TAGLINE =
   "You choose the stocks. We watch the market. You make the decision.";
 
-export const DEMO_MODE =
-  process.env.NEXT_PUBLIC_DEMO_MODE !== "false" &&
-  process.env.DEMO_MODE !== "false";
-
 export const FEATURE_FLAGS = {
   personalizedRecommendations: false,
-  liveMarketData: !DEMO_MODE && Boolean(process.env.MARKET_DATA_API_KEY),
-  liveOptionsData: !DEMO_MODE && Boolean(process.env.OPTIONS_DATA_API_KEY),
-  liveAiExplanations: !DEMO_MODE && Boolean(process.env.OPENAI_API_KEY),
-  liveNews: !DEMO_MODE && Boolean(process.env.NEWS_API_KEY),
+  liveMarketData: Boolean(process.env.MARKET_DATA_API_KEY),
+  liveOptionsData: Boolean(process.env.OPTIONS_DATA_API_KEY),
+  liveAiExplanations: Boolean(process.env.OPENAI_API_KEY),
+  liveNews: Boolean(process.env.NEWS_API_KEY),
   stripeCheckout: false,
   pushNotifications: false,
 } as const;
@@ -43,6 +39,19 @@ export const SAMPLE_SYMBOLS = [
   "SPY",
   "QQQ",
 ] as const;
+
+export const SAMPLE_SYMBOL_NAMES: Record<(typeof SAMPLE_SYMBOLS)[number], string> = {
+  AAL: "American Airlines",
+  TSLA: "Tesla",
+  NVDA: "NVIDIA",
+  AAPL: "Apple",
+  AMD: "Advanced Micro Devices",
+  MSFT: "Microsoft",
+  AMZN: "Amazon",
+  META: "Meta Platforms",
+  SPY: "SPDR S&P 500 ETF",
+  QQQ: "Invesco QQQ Trust",
+};
 
 export const SUBSCRIPTION_TIERS: SubscriptionTierConfig[] = [
   {

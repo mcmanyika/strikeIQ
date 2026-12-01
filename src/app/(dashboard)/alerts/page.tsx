@@ -65,7 +65,6 @@ export default function AlertsPage() {
                     </p>
                     <p className="mt-1 text-[11px] text-muted-foreground">
                       {formatDateTime(alert.createdAt)}
-                      {alert.isDemo ? " · Demo" : ""}
                     </p>
                   </div>
                   {assessment ? (

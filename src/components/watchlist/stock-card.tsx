@@ -5,10 +5,8 @@ import Link from "next/link";
 import { X } from "lucide-react";
 import { toast } from "sonner";
 import { AssessmentBadge } from "@/components/signals/assessment-badge";
-import { Sparkline } from "@/components/charts/sparkline";
 import { StockAvatar } from "@/components/stocks/stock-avatar";
 import { Button } from "@/components/ui/button";
-import { getDemoSparkline } from "@/lib/demo/stocks";
 import { SignedText } from "@/components/shared/signed-text";
 import {
   formatCurrency,
@@ -36,8 +34,6 @@ export function StockCard({
 }) {
   const remove = useWatchlistStore((s) => s.remove);
   const [nowMs, setNowMs] = useState<number | undefined>(undefined);
-  const sparkline =
-    quote?.isDemo !== false && quote ? getDemoSparkline(symbol) : [];
 
   useEffect(() => {
     const id = window.setTimeout(() => setNowMs(Date.now()), 0);
@@ -139,9 +135,6 @@ export function StockCard({
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                {sparkline.length > 0 ? (
-                  <Sparkline data={sparkline} width={56} height={22} />
-                ) : null}
                 <AssessmentBadge assessment={assessment.assessment} size="sm" />
               </div>
             </div>

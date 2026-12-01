@@ -1,5 +1,4 @@
-import { getDataMode, getMarketProvider } from "@/lib/providers/registry";
-import { getDemoAssessment, getDemoQuote } from "@/lib/demo/stocks";
+import { getMarketProvider } from "@/lib/providers/registry";
 import { assessFromQuote } from "@/lib/signal-engine/from-market";
 import { jsonError, symbolParamSchema } from "@/lib/validation/api";
 
@@ -11,13 +10,6 @@ export async function GET(request: Request) {
   const symbol = parsed.data.toUpperCase();
 
   try {
-    if (getDataMode() === "demo") {
-      const quote = getDemoQuote(symbol);
-      const assessment = getDemoAssessment(symbol);
-      if (!quote || !assessment) return jsonError("Not found", 404);
-      return Response.json({ quote, assessment, mode: "demo" });
-    }
-
     const market = getMarketProvider();
     const quote = await market.getQuote(symbol);
     if (!quote) return jsonError("Quote not found", 404);

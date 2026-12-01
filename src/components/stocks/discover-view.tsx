@@ -1,25 +1,22 @@
 "use client";
 
-import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useState } from "react";
 import Link from "next/link";
 import { Plus, Search, X } from "lucide-react";
 import { toast } from "sonner";
 import { AssessmentBadge } from "@/components/signals/assessment-badge";
 import { StockAvatar } from "@/components/stocks/stock-avatar";
+import { SignedText } from "@/components/shared/signed-text";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { DEMO_MODE } from "@/config/app";
-import { fetchSearch } from "@/lib/api/client";
-import {
-  DEMO_STOCKS,
-  getDemoAssessment,
-  getDemoQuote,
-  searchDemoStocks,
-} from "@/lib/demo/stocks";
-import { SignedText } from "@/components/shared/signed-text";
+import { fetchMarketAssessment, fetchSearch } from "@/lib/api/client";
 import { formatCurrency, formatPercent } from "@/lib/utils/format";
 import { useWatchlistStore } from "@/stores/watchlist-store";
-import type { StockQuote } from "@/types";
+import type { StockAssessment, StockQuote } from "@/types";
+
+const TRENDING = ["NVDA", "TSLA", "AAPL", "SPY", "QQQ"];
+const MOST_ACTIVE = ["NVDA", "TSLA", "AMD", "MSFT", "SPY"];
+const FOCUS = ["AAPL", "MSFT", "NVDA", "AMZN", "META"];
 
 export function DiscoverView() {
   const [query, setQuery] = useState("");
@@ -30,51 +27,39 @@ export function DiscoverView() {
   const [liveResults, setLiveResults] = useState<StockQuote[]>([]);
   const [searchError, setSearchError] = useState<string | null>(null);
 
-  const demoResults = useMemo(() => searchDemoStocks(debounced), [debounced]);
-  const results = DEMO_MODE ? demoResults : liveResults;
   const searching = query !== debounced;
 
   useEffect(() => {
     let cancelled = false;
-    const timer = window.setTimeout(() => {
-      if (DEMO_MODE || !debounced.trim()) {
+
+    void (async () => {
+      if (!debounced.trim()) {
         if (!cancelled) {
           setLiveResults([]);
           setSearchError(null);
         }
         return;
       }
-      void (async () => {
-        try {
-          const res = await fetchSearch(debounced);
-          if (!cancelled) {
-            setLiveResults(res.results);
-            setSearchError(null);
-          }
-        } catch (error) {
-          if (!cancelled) {
-            setLiveResults([]);
-            setSearchError(
-              error instanceof Error ? error.message : "Search failed",
-            );
-          }
+      try {
+        const res = await fetchSearch(debounced);
+        if (!cancelled) {
+          setLiveResults(res.results);
+          setSearchError(null);
         }
-      })();
-    }, 0);
+      } catch (error) {
+        if (!cancelled) {
+          setLiveResults([]);
+          setSearchError(
+            error instanceof Error ? error.message : "Search failed",
+          );
+        }
+      }
+    })();
+
     return () => {
       cancelled = true;
-      window.clearTimeout(timer);
     };
   }, [debounced]);
-
-  const bullish = DEMO_STOCKS.filter((s) => s.assessment === "CALL").map(
-    (s) => s.symbol,
-  );
-  const bearish = DEMO_STOCKS.filter((s) => s.assessment === "PUT").map(
-    (s) => s.symbol,
-  );
-  const trending = ["NVDA", "TSLA", "AAPL", "SPY", "QQQ"];
-  const mostActive = ["NVDA", "TSLA", "AMD", "AAL", "SPY"];
 
   function toggleWatch(symbol: string) {
     const watching = has(symbol);
@@ -118,17 +103,14 @@ export function DiscoverView() {
           </h2>
           {searchError ? (
             <p className="text-xs text-muted-foreground">{searchError}</p>
-          ) : results.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              {DEMO_MODE
-                ? "No matching stocks in the demo universe."
-                : "No matching stocks found."}
-            </p>
+          ) : liveResults.length === 0 ? (
+            <p className="text-sm text-muted-foreground">No matching stocks found.</p>
           ) : (
-            results.map((quote) => (
+            liveResults.map((quote) => (
               <ResultRow
                 key={quote.symbol}
                 symbol={quote.symbol}
+                seedQuote={quote}
                 watching={has(quote.symbol)}
                 onToggle={() => toggleWatch(quote.symbol)}
               />
@@ -137,27 +119,9 @@ export function DiscoverView() {
         </section>
       ) : (
         <>
-          <Section title="Trending stocks" symbols={trending} onToggle={toggleWatch} has={has} />
-          <Section title="Most active" symbols={mostActive} onToggle={toggleWatch} has={has} />
-          <Section
-            title="Potential bullish setups"
-            symbols={bullish}
-            onToggle={toggleWatch}
-            has={has}
-          />
-          <Section
-            title="Potential bearish setups"
-            symbols={bearish}
-            onToggle={toggleWatch}
-            has={has}
-          />
-          <section className="rounded-lg border border-border bg-card px-3 py-2.5">
-            <h2 className="text-sm font-medium">Upcoming earnings</h2>
-            <p className="mt-1 text-xs text-muted-foreground">
-              NVDA — In about 3 weeks (demo). Earnings can invalidate setups and
-              inflate premiums.
-            </p>
-          </section>
+          <Section title="Trending" symbols={TRENDING} onToggle={toggleWatch} has={has} />
+          <Section title="Most followed" symbols={MOST_ACTIVE} onToggle={toggleWatch} has={has} />
+          <Section title="Large caps" symbols={FOCUS} onToggle={toggleWatch} has={has} />
           {recentlyViewed.length > 0 ? (
             <Section
               title="Recently viewed"
@@ -204,16 +168,53 @@ function Section({
 
 function ResultRow({
   symbol,
+  seedQuote,
   watching,
   onToggle,
 }: {
   symbol: string;
+  seedQuote?: StockQuote;
   watching: boolean;
   onToggle: () => void;
 }) {
-  const quote = getDemoQuote(symbol);
-  const assessment = getDemoAssessment(symbol);
-  if (!quote || !assessment) return null;
+  const [quote, setQuote] = useState<StockQuote | null>(seedQuote ?? null);
+  const [assessment, setAssessment] = useState<StockAssessment | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetchMarketAssessment(symbol);
+        if (!cancelled) {
+          setQuote(res.quote);
+          setAssessment(res.assessment);
+          setError(null);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : "Failed to load");
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [symbol]);
+
+  if (error && !quote) {
+    return (
+      <div className="rounded-lg border border-border bg-card px-3 py-2 text-xs text-muted-foreground">
+        {symbol}: {error}
+      </div>
+    );
+  }
+
+  if (!quote) {
+    return (
+      <div className="h-14 animate-pulse rounded-lg border border-border bg-card" />
+    );
+  }
 
   return (
     <div className="flex items-center gap-2.5 rounded-lg border border-border bg-card px-3 py-2">
@@ -237,7 +238,9 @@ function ResultRow({
           </p>
         </div>
       </Link>
-      <AssessmentBadge assessment={assessment.assessment} size="sm" />
+      {assessment ? (
+        <AssessmentBadge assessment={assessment.assessment} size="sm" />
+      ) : null}
       <Button
         size="icon-xs"
         variant={watching ? "secondary" : "outline"}

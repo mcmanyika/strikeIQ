@@ -6,8 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import { SAMPLE_SYMBOLS } from "@/config/app";
-import { searchDemoStocks } from "@/lib/demo/stocks";
+import { SAMPLE_SYMBOL_NAMES, SAMPLE_SYMBOLS } from "@/config/app";
 import { cn } from "@/lib/utils";
 import { usePreferencesStore } from "@/stores/preferences-store";
 import { useWatchlistStore } from "@/stores/watchlist-store";
@@ -106,17 +105,17 @@ export function OnboardingWizard() {
   const clear = useWatchlistStore((s) => s.clear);
 
   const results = useMemo(() => {
-    const q = query.trim();
-    if (!q) {
-      return SAMPLE_SYMBOLS.map((symbol) => ({
-        symbol,
-        name: searchDemoStocks(symbol)[0]?.name ?? symbol,
-      }));
-    }
-    return searchDemoStocks(q).map((s) => ({
-      symbol: s.symbol,
-      name: s.name,
+    const q = query.trim().toUpperCase();
+    const all = SAMPLE_SYMBOLS.map((symbol) => ({
+      symbol,
+      name: SAMPLE_SYMBOL_NAMES[symbol],
     }));
+    if (!q) return all;
+    return all.filter(
+      (s) =>
+        s.symbol.includes(q) ||
+        s.name.toUpperCase().includes(q),
+    );
   }, [query]);
 
   function toggleSymbol(symbol: string) {

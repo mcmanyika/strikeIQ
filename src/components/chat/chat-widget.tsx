@@ -67,9 +67,7 @@ export function ChatWidget() {
         ...prev,
         {
           role: "assistant",
-          content: data.isDemo
-            ? `${data.reply}\n\n(Demo assistant reply)`
-            : data.reply,
+          content: data.reply,
         },
       ]);
     } catch (error) {

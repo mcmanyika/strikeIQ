@@ -81,8 +81,7 @@ export function StockDetailView({ symbol }: { symbol: string }) {
           {data.error ?? "No data available for this symbol."}
         </p>
         <p className="mt-1.5 text-xs text-muted-foreground">
-          Live mode never falls back to demo silently. Fix the API error or enable
-          DEMO_MODE.
+          Live data is required. Check provider API keys and try again.
         </p>
         <Button className="mt-4" size="sm" render={<Link href="/discover" />}>
           Back to Discover
@@ -131,7 +130,7 @@ export function StockDetailView({ symbol }: { symbol: string }) {
               </p>
               <p className="mt-0.5 text-[11px] text-muted-foreground">
                 Updated {formatDateTime(quote.updatedAt)}
-                {quote.isDemo ? " · Demo" : " · Live"}
+                · Live
               </p>
             </div>
           </div>
@@ -153,7 +152,7 @@ export function StockDetailView({ symbol }: { symbol: string }) {
         </div>
       </section>
 
-      <PriceChart symbol={upper} isDemo={quote.isDemo} />
+      <PriceChart symbol={upper} />
 
       <section className="rounded-lg border border-border bg-card px-3 py-3">
         <div className="flex flex-wrap items-center gap-2">
@@ -217,7 +216,6 @@ export function StockDetailView({ symbol }: { symbol: string }) {
                 </a>
                 <p className="text-[11px] text-muted-foreground">
                   {article.source}
-                  {article.isDemo ? " · Demo" : ""}
                 </p>
               </li>
             ))}

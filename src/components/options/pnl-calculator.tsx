@@ -1,11 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   buildPayoffSeries,
   calculateLongOptionPnL,
 } from "@/lib/options/pnl";
-import { getDemoQuote } from "@/lib/demo/stocks";
+import { fetchQuote } from "@/lib/api/client";
 import { formatCurrency, formatPercent } from "@/lib/utils/format";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -24,15 +24,35 @@ export function PnLCalculator({
   initialStrike?: number;
   initialPremium?: number;
 }) {
-  const quote = getDemoQuote(symbol);
-  const defaultStrike = initialStrike ?? Number(((quote?.price ?? 100) * 1.02).toFixed(2));
+  const defaultStrike = initialStrike ?? 100;
   const defaultPremium = initialPremium ?? 1.25;
 
   const [type, setType] = useState<OptionType>(initialType);
   const [strike, setStrike] = useState(defaultStrike);
   const [premium, setPremium] = useState(defaultPremium);
   const [contracts, setContracts] = useState(1);
-  const [stockPrice, setStockPrice] = useState(quote?.price ?? defaultStrike);
+  const [spotPrice, setSpotPrice] = useState(defaultStrike);
+  const [stockPrice, setStockPrice] = useState(defaultStrike);
+
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const quote = await fetchQuote(symbol);
+        if (cancelled) return;
+        setSpotPrice(quote.price);
+        setStockPrice(quote.price);
+        if (initialStrike == null) {
+          setStrike(Number((quote.price * 1.02).toFixed(2)));
+        }
+      } catch {
+        // Keep manual defaults if quote fetch fails.
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [symbol, initialStrike]);
 
   const result = useMemo(
     () =>
@@ -54,9 +74,9 @@ export function PnLCalculator({
         strike,
         premium,
         contracts,
-        centerPrice: quote?.price ?? strike,
+        centerPrice: spotPrice,
       }),
-    [type, strike, premium, contracts, quote?.price],
+    [type, strike, premium, contracts, spotPrice],
   );
 
   const minPnl = Math.min(...series.map((p) => p.pnl));
@@ -134,8 +154,8 @@ export function PnLCalculator({
         <div className="space-y-1.5">
           <Label>Hypothetical stock price: {formatCurrency(stockPrice)}</Label>
           <Slider
-            min={Math.max(0.5, (quote?.price ?? strike) * 0.7)}
-            max={(quote?.price ?? strike) * 1.3}
+            min={Math.max(0.5, spotPrice * 0.7)}
+            max={spotPrice * 1.3}
             step={0.01}
             value={[stockPrice]}
             onValueChange={(v) => {
@@ -188,7 +208,7 @@ export function PnLCalculator({
           />
         </svg>
         <p className="mt-2 text-center text-[11px] text-muted-foreground">
-          Expiration payoff only · Demo calculator
+          Expiration payoff only
         </p>
       </div>
     </div>

@@ -2,10 +2,10 @@
 
 ## Status
 
-**Phase 1 — Foundation and UI:** Complete (demo UI navigable end-to-end)  
-**Phase 2 — Core UX:** Complete in demo mode  
-**Demo mode:** Enabled by default (`DEMO_MODE=true`)  
-**Live providers:** Stubbed behind interfaces; not connected until credentials exist  
+**Phase 1 — Foundation and UI:** Complete  
+**Phase 2 — Core UX:** Complete  
+**Data mode:** Live only (no demo providers)  
+**Live providers:** Polygon/Massive, Tradier, NewsAPI, OpenAI behind interfaces  
 **Verified:** `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`
 
 ## Goals
@@ -16,8 +16,8 @@ Deliver a polished, fully navigable interactive demo covering:
 
 ## Technical assumptions
 
-1. **Demo-first.** All market prices, options chains, signals, and news are deterministic mock data until licensed providers are configured.
-2. **Auth mock in Phase 1.** Firebase Auth UI and client flows are present; persistence uses Zustand + localStorage until Firebase Admin/client credentials are supplied.
+1. **Live-only market data.** Quotes, options, news, and AI explanations require API keys; failures surface as errors.
+2. **Auth.** Firebase Auth UI and client flows; watchlist sync uses Firestore when configured.
 3. **No continuous browser polling for “live” monitoring.** Worker packages exist as scaffolds; Phase 1 uses static/demo refresh semantics.
 4. **Scoring weights are experimental.** Documented as unvalidated research assumptions; never presented as profit probability.
 5. **No brokerage execution.** Paper trading is simulated only.

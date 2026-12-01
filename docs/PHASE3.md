@@ -4,7 +4,7 @@
 
 - Firebase client Auth + Firestore watchlist sync
 - Firebase Admin token verification helpers
-- Live providers:
+- Live providers only (no demo fallback):
   - Market data → Polygon/Massive (`MARKET_DATA_API_KEY`)
   - Options → Tradier (`OPTIONS_DATA_API_KEY`)
   - News → NewsAPI (`NEWS_API_KEY`)
@@ -17,18 +17,7 @@
   - `GET /api/analysis/[symbol]`
   - `GET /api/options/[symbol]`
   - `GET /api/news/[symbol]`
-- Provider registry refuses silent demo fallback when `DEMO_MODE=false`
-
-## How to use live data
-
-In `.env.local`:
-
-```env
-NEXT_PUBLIC_DEMO_MODE=false
-DEMO_MODE=false
-```
-
-Restart `npm run dev`.
+- Provider registry throws if required keys are missing
 
 ## Assessment quality (research-v0.2.0)
 
@@ -44,7 +33,7 @@ Watchlist assessments remain quote-light to conserve rate limits.
 
 ## Current gaps
 
-- `OPTIONS_DATA_API_KEY` empty → options enrichment skipped on analysis; dedicated options routes still fail clearly in live mode
+- `OPTIONS_DATA_API_KEY` empty → options enrichment skipped on analysis; dedicated options routes still fail clearly
 - No dedicated earnings calendar vendor yet (headline heuristic only)
 - Redis / workers still scaffolds
 - Stripe not live
@@ -53,4 +42,4 @@ Watchlist assessments remain quote-light to conserve rate limits.
 
 ## Safety
 
-Live failures return API errors. Demo is only used when `DEMO_MODE=true`.
+Live failures return API errors. There is no silent demo fallback.

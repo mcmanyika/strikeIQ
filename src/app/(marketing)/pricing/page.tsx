@@ -53,7 +53,7 @@ export default function PricingPage() {
         </div>
 
         <p className="mt-10 text-sm text-muted-foreground">
-          Stripe Checkout is not live in demo mode. Review the{" "}
+          Stripe Checkout is not live yet. Review the{" "}
           <Link
             href="/risk-disclosure"
             className="underline underline-offset-4 hover:text-foreground"

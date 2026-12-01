@@ -4,8 +4,6 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { DEMO_STOCKS } from "@/lib/demo/stocks";
-import { DEMO_SIGNAL_HISTORY } from "@/lib/demo/history";
 import { SIGNAL_WEIGHTS } from "@/config/app";
 import { useAuthStore } from "@/stores/auth-store";
 
@@ -18,12 +16,8 @@ export default function AdminPage() {
   useEffect(() => {
     if (!isAuthenticated) {
       router.replace("/login");
-      return;
     }
-    if (user?.role !== "admin") {
-      // Demo convenience: allow elevating for local exploration
-    }
-  }, [isAuthenticated, user, router]);
+  }, [isAuthenticated, router]);
 
   if (!isAuthenticated) return null;
 
@@ -32,12 +26,11 @@ export default function AdminPage() {
       <div className="mx-auto flex min-h-dvh max-w-lg flex-col justify-center px-4">
         <h1 className="text-2xl font-semibold">Admin access required</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          This route is role-protected. For local demo exploration you can
-          elevate your session — never do this in production without server-side
-          authorization.
+          This route is role-protected. Local elevation is for development only —
+          never ship without server-side authorization.
         </p>
         <div className="mt-6 flex gap-2">
-          <Button onClick={() => setRole("admin")}>Elevate demo role</Button>
+          <Button onClick={() => setRole("admin")}>Elevate role</Button>
           <Button variant="outline" render={<Link href="/dashboard" />}>
             Back
           </Button>
@@ -47,13 +40,11 @@ export default function AdminPage() {
   }
 
   const metrics = [
-    { label: "Registered users (demo)", value: "1,248" },
-    { label: "Active subscribers (demo)", value: "312" },
-    { label: "MRR (demo assumption)", value: "$18,420" },
-    { label: "Tracked symbols", value: String(DEMO_STOCKS.length) },
-    { label: "Signals in history", value: String(DEMO_SIGNAL_HISTORY.length) },
+    { label: "Registered users", value: "—" },
+    { label: "Active subscribers", value: "—" },
+    { label: "MRR", value: "—" },
     { label: "Worker status", value: "Scaffolded" },
-    { label: "Data freshness", value: "Demo / static" },
+    { label: "Data mode", value: "Live" },
     { label: "System errors", value: "0 open" },
   ];
 
@@ -65,8 +56,8 @@ export default function AdminPage() {
             Administration
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Demo metrics only. Sensitive operations require server-side admin
-            authorization in production.
+            Sensitive operations require server-side admin authorization in
+            production.
           </p>
         </div>
         <Button variant="outline" render={<Link href="/dashboard" />}>
@@ -106,13 +97,12 @@ export default function AdminPage() {
       </section>
 
       <section className="rounded-2xl border border-border bg-card p-5">
-        <h2 className="font-semibold">Admin actions (demo stubs)</h2>
+        <h2 className="font-semibold">Admin actions</h2>
         <div className="mt-4 flex flex-wrap gap-2">
           {[
             "Manage users",
             "Configure thresholds",
             "Pause signal generation",
-            "Toggle demo mode",
             "Review audit logs",
           ].map((action) => (
             <Button key={action} variant="outline" disabled>

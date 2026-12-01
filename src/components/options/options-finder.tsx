@@ -7,10 +7,7 @@ import { AssessmentBadge } from "@/components/signals/assessment-badge";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { DEMO_MODE } from "@/config/app";
-import { fetchOptions } from "@/lib/api/client";
-import { rankContractsForBudget } from "@/lib/demo/options";
-import { getDemoAssessment, getDemoQuote } from "@/lib/demo/stocks";
+import { fetchMarketAssessment, fetchOptions } from "@/lib/api/client";
 import { formatCurrency, formatDate } from "@/lib/utils/format";
 import { usePaperTradingStore } from "@/stores/paper-trading-store";
 import { cn } from "@/lib/utils";
@@ -19,6 +16,8 @@ import type {
   OptionType,
   RankedContract,
   RiskPreference,
+  StockAssessment,
+  StockQuote,
 } from "@/types";
 
 const BUDGETS = [100, 300, 500, 1000];
@@ -31,10 +30,10 @@ export function OptionsFinder({
   initialType?: OptionType;
 }) {
   const upper = symbol.toUpperCase();
-  const demoQuote = getDemoQuote(upper);
-  const assessment = getDemoAssessment(upper);
   const openPosition = usePaperTradingStore((s) => s.openPosition);
 
+  const [quote, setQuote] = useState<StockQuote | null>(null);
+  const [assessment, setAssessment] = useState<StockAssessment | null>(null);
   const [step, setStep] = useState(0);
   const [budget, setBudget] = useState(300);
   const [customBudget, setCustomBudget] = useState("");
@@ -50,6 +49,27 @@ export function OptionsFinder({
   const compared = contracts.filter((c) => compare.includes(c.id));
 
   useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetchMarketAssessment(upper);
+        if (!cancelled) {
+          setQuote(res.quote);
+          setAssessment(res.assessment);
+        }
+      } catch {
+        if (!cancelled) {
+          setQuote(null);
+          setAssessment(null);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [upper]);
+
+  useEffect(() => {
     if (step < 3) return;
     let cancelled = false;
 
@@ -57,17 +77,6 @@ export function OptionsFinder({
       setLoadingContracts(true);
       setContractsError(null);
       try {
-        if (DEMO_MODE) {
-          const ranked = rankContractsForBudget({
-            symbol: upper,
-            type,
-            budget: effectiveBudget,
-            holdingPeriod: holding,
-            risk,
-          });
-          if (!cancelled) setContracts(ranked);
-          return;
-        }
         const res = await fetchOptions({
           symbol: upper,
           type,
@@ -94,18 +103,6 @@ export function OptionsFinder({
     };
   }, [step, upper, type, effectiveBudget, holding, risk]);
 
-  if (DEMO_MODE && !demoQuote) {
-    return (
-      <EmptyState
-        title="Symbol not available"
-        description="Demo options chains are available for the sample stock universe."
-        action={
-          <Button render={<Link href="/discover" />}>Discover stocks</Button>
-        }
-      />
-    );
-  }
-
   function toggleCompare(id: string) {
     setCompare((prev) => {
       if (prev.includes(id)) return prev.filter((x) => x !== id);
@@ -122,15 +119,15 @@ export function OptionsFinder({
       <div>
         <p className="text-sm text-muted-foreground">
           <Link href={`/stock/${upper}`} className="hover:underline">
-            {demoQuote?.name ?? upper} ({upper})
+            {quote?.name ?? upper} ({upper})
           </Link>
         </p>
         <h1 className="mt-1 text-xl font-semibold tracking-tight">
           Options finder
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Budget-based discovery using demo contract data. All purchased options
-          can lose their entire premium.
+          Budget-based discovery from live options data. Purchased options can
+          lose their entire premium.
         </p>
         {assessment ? (
           <div className="mt-3">

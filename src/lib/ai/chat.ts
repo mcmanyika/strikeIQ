@@ -1,7 +1,6 @@
 import "server-only";
 
 import OpenAI from "openai";
-import { DEMO_MODE } from "@/config/app";
 import type { ChatMessage } from "./chat-schema";
 
 const SYSTEM_PROMPT = `You are StrikeIQ Assistant, a calm educational guide inside an options decision-support app.
@@ -17,40 +16,6 @@ Product rules you must follow:
 - Keep answers concise (2–6 short paragraphs or short bullets).
 - Remind users that options can lose their entire premium.`;
 
-function demoReply(lastUserMessage: string): string {
-  const q = lastUserMessage.toLowerCase();
-
-  if (q.includes("call") && q.includes("put")) {
-    return [
-      "A CALL is the right to buy shares at a strike price before expiration. A PUT is the right to sell at a strike price before expiration.",
-      "StrikeIQ shows CALL, PUT, or WAIT assessments as decision support — not trade orders. Options can lose their entire premium.",
-      "Tip: open a stock page, read Why this assessment?, then use Options finder only if you understand the max loss.",
-    ].join("\n\n");
-  }
-
-  if (q.includes("wait")) {
-    return [
-      "WAIT means there is no clear, supported directional setup right now — or data is mixed/stale.",
-      "That is a valid outcome. StrikeIQ is designed so opening the app does not pressure you to trade.",
-      "You can keep the stock on your watchlist, review Learn, or set an alert for when conditions change.",
-    ].join("\n\n");
-  }
-
-  if (q.includes("risk") || q.includes("lose")) {
-    return [
-      "Bought options can expire worthless, so you can lose 100% of the premium paid (plus fees).",
-      "A stock can move in your expected direction and an option can still lose money because of time decay, volatility changes, or a move that is too small.",
-      "Use the P&L calculator to see break-even and max loss before you consider any trade in your brokerage.",
-    ].join("\n\n");
-  }
-
-  return [
-    "I can help explain CALL/PUT/WAIT, risk, options basics, and how to use StrikeIQ.",
-    "I won’t invent prices or tell you a trade is guaranteed. For live market explanations, open a stock’s analysis page.",
-    "Demo chat mode is active when OpenAI isn’t available or DEMO_MODE is on. Ask anything about using the product.",
-  ].join("\n\n");
-}
-
 export async function generateChatReply(input: {
   messages: ChatMessage[];
   symbol?: string;
@@ -59,12 +24,14 @@ export async function generateChatReply(input: {
   if (!lastUser) {
     return {
       reply: "Ask a question about options, risk, or how StrikeIQ works.",
-      isDemo: true,
+      isDemo: false,
     };
   }
 
-  if (DEMO_MODE || !process.env.OPENAI_API_KEY) {
-    return { reply: demoReply(lastUser.content), isDemo: true };
+  if (!process.env.OPENAI_API_KEY) {
+    throw new Error(
+      "OPENAI_API_KEY is required for chat. Demo chat replies are disabled.",
+    );
   }
 
   const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
@@ -114,6 +81,10 @@ function sanitizeOpenAiError(error: unknown): string {
   }
   if (status === 404) {
     return "OpenAI model not found. Check OPENAI_MODEL in .env.local.";
+  }
+
+  if (error instanceof Error && error.message.includes("OPENAI_API_KEY")) {
+    return error.message;
   }
 
   return "Chat request failed. Check OPENAI_API_KEY and server logs.";

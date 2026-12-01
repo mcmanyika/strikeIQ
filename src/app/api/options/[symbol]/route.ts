@@ -1,5 +1,5 @@
-import { getOptionsProvider, getDataMode } from "@/lib/providers/registry";
-import { rankContractsForBudget } from "@/lib/demo/options";
+import { getOptionsProvider } from "@/lib/providers/registry";
+import { rankLiveContracts } from "@/lib/options-data/rank";
 import { jsonError, symbolParamSchema } from "@/lib/validation/api";
 import { z } from "zod";
 import type { HoldingPeriod, OptionType, RiskPreference } from "@/types";
@@ -34,20 +34,7 @@ export async function GET(
   const { type, budget, holding, risk } = parsed.data;
 
   try {
-    if (getDataMode() === "demo") {
-      const ranked = rankContractsForBudget({
-        symbol,
-        type: type as OptionType,
-        budget,
-        holdingPeriod: holding as HoldingPeriod,
-        risk: risk as RiskPreference,
-      });
-      return Response.json({ symbol, contracts: ranked, mode: "demo" });
-    }
-
     const chain = await getOptionsProvider().getChain(symbol, type as OptionType);
-    // Reuse ranking heuristics against live contracts
-    const { rankLiveContracts } = await import("@/lib/options-data/rank");
     const ranked = rankLiveContracts({
       contracts: chain,
       type: type as OptionType,

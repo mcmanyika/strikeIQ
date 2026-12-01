@@ -1,7 +1,5 @@
 import "server-only";
 
-import { getDataMode } from "@/lib/providers/registry";
-import { demoOptionsProvider } from "@/lib/options-data/demo-provider";
 import { tradierOptionsProvider } from "@/lib/options-data/tradier-provider";
 import {
   summarizeOptionsActivity,
@@ -16,10 +14,6 @@ export async function loadOptionsActivitySummary(
   symbol: string,
 ): Promise<OptionsActivitySummary | null> {
   try {
-    if (getDataMode() === "demo") {
-      const contracts = await demoOptionsProvider.getChain(symbol);
-      return summarizeOptionsActivity(contracts);
-    }
     if (!process.env.OPTIONS_DATA_API_KEY) return null;
 
     // Limit to nearest expirations via provider (already slices to 5).

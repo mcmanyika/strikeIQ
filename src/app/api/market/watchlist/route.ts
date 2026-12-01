@@ -1,8 +1,4 @@
-import { getDataMode, getMarketProvider } from "@/lib/providers/registry";
-import {
-  getDemoAssessment,
-  getDemoQuote,
-} from "@/lib/demo/stocks";
+import { getMarketProvider } from "@/lib/providers/registry";
 import { assessFromQuote } from "@/lib/signal-engine/from-market";
 import { jsonError } from "@/lib/validation/api";
 import type { StockAssessment, StockQuote } from "@/types";
@@ -33,18 +29,6 @@ export async function GET(request: Request) {
   const rows: WatchlistRow[] = [];
 
   try {
-    if (getDataMode() === "demo") {
-      for (const symbol of symbols) {
-        rows.push({
-          symbol,
-          quote: getDemoQuote(symbol),
-          assessment: getDemoAssessment(symbol),
-          error: null,
-        });
-      }
-      return Response.json({ mode: "demo", rows });
-    }
-
     const market = getMarketProvider();
 
     for (const symbol of symbols) {

@@ -3,7 +3,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { AlertItem, NotificationCategory } from "@/types";
-import { DEMO_ALERTS } from "@/lib/demo/alerts";
 
 interface AlertsState {
   alerts: AlertItem[];
@@ -18,7 +17,7 @@ interface AlertsState {
 export const useAlertsStore = create<AlertsState>()(
   persist(
     (set, get) => ({
-      alerts: DEMO_ALERTS,
+      alerts: [],
       markRead: (id) =>
         set({
           alerts: get().alerts.map((a) =>
@@ -37,12 +36,12 @@ export const useAlertsStore = create<AlertsState>()(
           id: `alert-${Date.now()}`,
           createdAt: new Date().toISOString(),
           read: false,
-          isDemo: true,
+          isDemo: false,
         };
         set({ alerts: [alert, ...get().alerts] });
       },
       unreadCount: () => get().alerts.filter((a) => !a.read).length,
     }),
-    { name: "strikeiq-alerts" },
+    { name: "strikeiq-alerts-v2" },
   ),
 );

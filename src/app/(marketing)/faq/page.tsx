@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "FAQ",
-  description: "Common questions about StrikeIQ, risk, and demo data.",
+  description: "Common questions about StrikeIQ and risk.",
 };
 
 const faqs = [
@@ -25,16 +25,12 @@ const faqs = [
     a: "CALL highlights constructive upside conditions, PUT highlights constructive downside conditions, and WAIT means there is no clear, supported directional setup right now.",
   },
   {
-    q: "Is the demo data real?",
-    a: "Demo mode uses clearly labeled simulated data so you can explore the product without paid market-data subscriptions.",
-  },
-  {
     q: "Can StrikeIQ place trades for me?",
     a: "No. Automated brokerage execution is intentionally out of scope. Paper trading is simulated practice only.",
   },
   {
     q: "What happens if market data is unavailable?",
-    a: "In live mode, StrikeIQ shows a clear error instead of silently substituting mock data.",
+    a: "StrikeIQ shows a clear error instead of silently substituting mock data.",
   },
 ];
 

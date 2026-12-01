@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LEARN_TOPICS } from "@/lib/demo/learn";
+import { LEARN_TOPICS } from "@/lib/learn/topics";
 
 export default function LearnPage() {
   return (
