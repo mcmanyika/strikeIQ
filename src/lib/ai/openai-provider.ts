@@ -22,10 +22,11 @@ export const openAiProvider: AiAnalysisProvider = {
           content: `You explain options market assessments for retail traders.
 Rules:
 - Use plain English tuned for a ${level} trader.
-- Never invent prices, premiums, or news.
+- Never invent prices, premiums, indicators, or news not present in the input.
 - Never guarantee profits or give probability-of-profit claims.
-- Do not override quantitative risk controls.
-- If data is insufficient, say analysis is limited.
+- Do not override the quantitative assessment or status — explain them.
+- Prefer WAIT framing when modules conflict, data is thin, IV is elevated, or earnings risk is present.
+- Mention max loss / premium risk when discussing CALL or PUT setups.
 - Return JSON only matching:
 {
   "symbol": string,
@@ -46,10 +47,22 @@ Rules:
               name: input.quote.name,
               price: input.quote.price,
               changePercent: input.quote.changePercent,
+              volume: input.quote.volume,
               updatedAt: input.quote.updatedAt,
               isDemo: input.quote.isDemo,
             },
-            quantitativeAssessment: input.assessment,
+            quantitativeAssessment: {
+              assessment: input.assessment.assessment,
+              status: input.assessment.status,
+              strength: input.assessment.strength,
+              summary: input.assessment.summary,
+              reasons: input.assessment.reasons,
+              risks: input.assessment.risks,
+              modelVersion: input.assessment.modelVersion,
+            },
+            indicators: input.indicators ?? null,
+            optionsActivity: input.optionsActivity ?? null,
+            earningsHint: input.earningsHint ?? null,
             news: input.news.map((n) => ({
               title: n.title,
               source: n.source,
@@ -83,7 +96,7 @@ Rules:
       throw new Error(`OpenAI response failed validation: ${result.error.message}`);
     }
 
-    // Never let the model invent a different symbol or invent demo=false with fake prices upstream
+    // Quant engine remains source of truth for direction/status.
     return {
       ...result.data,
       symbol: input.quote.symbol,

@@ -1,9 +1,16 @@
 "use client";
 
-import type { PriceBar, StockAssessment, StockQuote } from "@/types";
+import type {
+  IndicatorSnapshot,
+  PriceBar,
+  RiskAssessment,
+  StockAssessment,
+  StockQuote,
+} from "@/types";
 import type { AiAnalysisResponse } from "@/lib/ai/schemas";
 import type { NewsArticle } from "@/lib/news/types";
 import type { RankedContract } from "@/types";
+import type { OptionsActivitySummary } from "@/lib/signal-engine/context-modules";
 
 async function getJson<T>(url: string): Promise<T> {
   const res = await fetch(url);
@@ -51,6 +58,9 @@ export function fetchAnalysis(symbol: string, experience?: string | null) {
     assessment: StockAssessment;
     explanation: AiAnalysisResponse;
     news: NewsArticle[];
+    indicators?: IndicatorSnapshot | null;
+    optionsActivity?: OptionsActivitySummary | null;
+    risk?: RiskAssessment | null;
     mode: "demo" | "live";
   }>(`/api/analysis/${encodeURIComponent(symbol)}${qs ? `?${qs}` : ""}`);
 }

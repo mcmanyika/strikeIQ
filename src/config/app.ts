@@ -27,7 +27,7 @@ export const SIGNAL_WEIGHTS = {
   earningsCatalysts: 0.1,
 } as const;
 
-export const SIGNAL_MODEL_VERSION = "demo-v0.1.0";
+export const SIGNAL_MODEL_VERSION = "research-v0.2.0";
 
 export const DEFAULT_PAPER_BALANCE = 10_000;
 

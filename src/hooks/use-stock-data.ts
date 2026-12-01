@@ -143,6 +143,8 @@ export function useStockData(
           news: analysis?.news ?? [],
           assessment: analysis?.assessment ?? s.assessment,
           quote: analysis?.quote ?? s.quote,
+          indicators: analysis?.indicators ?? s.indicators,
+          risk: analysis?.risk ?? s.risk,
         }));
       } catch (error) {
         if (!cancelled) {
