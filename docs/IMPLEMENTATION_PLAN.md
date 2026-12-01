@@ -20,7 +20,7 @@ Deliver a polished, fully navigable interactive demo covering:
 2. **Auth.** Firebase Auth UI and client flows; watchlist sync uses Firestore when configured.
 3. **No continuous browser polling for “live” monitoring.** Worker packages exist as scaffolds; Phase 1 uses static/demo refresh semantics.
 4. **Scoring weights are experimental.** Documented as unvalidated research assumptions; never presented as profit probability.
-5. **No brokerage execution.** Paper trading is simulated only.
+5. **No brokerage execution.** StrikeIQ does not place trades.
 6. **Feature flags** gate personalized recommendation language until legal review.
 
 ## Unresolved dependencies
@@ -55,7 +55,7 @@ Deliver a polished, fully navigable interactive demo covering:
 
 - [x] Discover, stock details, charts, assessments
 - [x] Options finder + P&L calculator
-- [x] Alerts, paper trading, learn, profile/settings, admin shell, legal
+- [x] Alerts, learn, profile/settings, admin shell, legal
 
 ### Phase 3 — Backend integration (next)
 

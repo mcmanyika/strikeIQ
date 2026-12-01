@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { fetchMarketAssessment, fetchOptions } from "@/lib/api/client";
 import { formatCurrency, formatDate } from "@/lib/utils/format";
-import { usePaperTradingStore } from "@/stores/paper-trading-store";
 import { cn } from "@/lib/utils";
 import type {
   HoldingPeriod,
@@ -30,7 +29,6 @@ export function OptionsFinder({
   initialType?: OptionType;
 }) {
   const upper = symbol.toUpperCase();
-  const openPosition = usePaperTradingStore((s) => s.openPosition);
 
   const [quote, setQuote] = useState<StockQuote | null>(null);
   const [assessment, setAssessment] = useState<StockAssessment | null>(null);
@@ -380,25 +378,6 @@ export function OptionsFinder({
                       }
                     >
                       P&L calculator
-                    </Button>
-                    <Button
-                      size="sm"
-                      onClick={() => {
-                        const result = openPosition({
-                          symbol: upper,
-                          type: c.type,
-                          strike: c.strike,
-                          premium: c.ask,
-                          contracts: 1,
-                          expiration: c.expiration,
-                        });
-                        if (!result.ok) toast.error(result.error);
-                        else {
-                          toast.success("Simulated paper trade opened");
-                        }
-                      }}
-                    >
-                      Paper trade 1
                     </Button>
                   </div>
                 </div>

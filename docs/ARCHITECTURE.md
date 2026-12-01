@@ -52,7 +52,6 @@ Client state (Zustand):
 - `watchlistStore` — tracked symbols
 - `alertsStore` — in-app notifications
 - `preferencesStore` — budget, experience, notification prefs
-- `paperTradingStore` — simulated positions
 - `uiStore` — sidebar, theme, demo banner
 
 ## Provider interfaces

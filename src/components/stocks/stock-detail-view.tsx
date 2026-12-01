@@ -7,7 +7,6 @@ import {
   ChevronDown,
   ChevronUp,
   Star,
-  Wallet,
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { toast } from "sonner";
@@ -319,15 +318,6 @@ export function StockDetailView({ symbol }: { symbol: string }) {
         >
           <Bell className="size-3.5" />
           Notify
-        </Button>
-        <Button
-          size="sm"
-          className="h-9"
-          variant="outline"
-          render={<Link href="/paper-trading" />}
-        >
-          <Wallet className="size-3.5" />
-          Paper Trade
         </Button>
       </section>
 

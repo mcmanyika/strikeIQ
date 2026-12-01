@@ -14,7 +14,6 @@ import {
   Search,
   Settings,
   User,
-  Wallet,
 } from "lucide-react";
 import { Logo } from "@/components/shared/logo";
 import { NAV_PRIMARY, NAV_SECONDARY } from "@/config/app";
@@ -32,7 +31,6 @@ const iconMap = {
 
 const secondaryIcons: Record<string, typeof Home> = {
   "/watchlist": LineChart,
-  "/paper-trading": Wallet,
   "/history": History,
   "/learn": BookOpen,
   "/settings": Settings,

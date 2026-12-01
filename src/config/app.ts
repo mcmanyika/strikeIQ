@@ -25,8 +25,6 @@ export const SIGNAL_WEIGHTS = {
 
 export const SIGNAL_MODEL_VERSION = "research-v0.2.0";
 
-export const DEFAULT_PAPER_BALANCE = 10_000;
-
 export const SAMPLE_SYMBOLS = [
   "AAL",
   "TSLA",
@@ -79,7 +77,6 @@ export const SUBSCRIPTION_TIERS: SubscriptionTierConfig[] = [
       "AI explanations",
       "Smart alerts",
       "Options finder",
-      "Paper trading",
     ],
   },
   {
@@ -107,7 +104,6 @@ export const NAV_PRIMARY = [
 
 export const NAV_SECONDARY = [
   { href: "/watchlist", label: "Watchlist" },
-  { href: "/paper-trading", label: "Paper Trading" },
   { href: "/history", label: "History" },
   { href: "/learn", label: "Learn" },
   { href: "/settings", label: "Settings" },

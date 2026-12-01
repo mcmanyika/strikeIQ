@@ -176,24 +176,6 @@ export interface AlertItem {
   isDemo: boolean;
 }
 
-export interface PaperPosition {
-  id: string;
-  symbol: string;
-  type: OptionType;
-  strike: number;
-  premium: number;
-  contracts: number;
-  multiplier: number;
-  expiration: string;
-  openedAt: string;
-  closedAt: string | null;
-  entryPrice: number;
-  exitPrice: number | null;
-  status: "open" | "closed";
-  isSimulated: true;
-  label: "SIMULATED";
-}
-
 export interface SignalHistoryEntry {
   id: string;
   symbol: string;

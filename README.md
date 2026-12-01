@@ -42,4 +42,4 @@ npm test
 
 ## Compliance note
 
-StrikeIQ does not guarantee profits or accuracy. Options can expire worthless. Paper trading is simulated. Demo data is always labeled.
+StrikeIQ does not guarantee profits or accuracy. Options can expire worthless.

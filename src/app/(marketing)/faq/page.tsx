@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     q: "Can StrikeIQ place trades for me?",
-    a: "No. Automated brokerage execution is intentionally out of scope. Paper trading is simulated practice only.",
+    a: "No. Automated brokerage execution is intentionally out of scope. You place trades yourself through your broker.",
   },
   {
     q: "What happens if market data is unavailable?",

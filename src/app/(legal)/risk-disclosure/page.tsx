@@ -20,9 +20,7 @@ export default function RiskDisclosurePage() {
           are experimental research outputs — not probabilities of profit.
         </p>
         <p>
-          Paper trading results are simulated and must not be represented as
-          actual investment returns. Past signal history does not predict future
-          results.
+          Past signal history does not predict future results.
         </p>
         <p>
           Before trading options, read the Characteristics and Risks of

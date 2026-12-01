@@ -31,7 +31,6 @@ Last updated: 2026-11-30
 - [x] P&L calculator + payoff chart
 - [x] Watchlist page
 - [x] Alerts center
-- [x] Paper trading
 - [x] Signal history
 - [x] Learning center
 - [x] Profile / Settings / Subscription
