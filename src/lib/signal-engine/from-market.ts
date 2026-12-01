@@ -52,7 +52,7 @@ export function assessFromQuote(quote: StockQuote): StockAssessment {
         module: "marketDirection",
         bullish: quote.changePercent >= 0 ? 0.55 : 0.45,
         bearish: quote.changePercent < 0 ? 0.55 : 0.45,
-        notes: ["Based on delayed/previous-session quote data"],
+        notes: ["Based on latest available quote (may be delayed by plan)"],
       },
       {
         module: "optionsActivity",

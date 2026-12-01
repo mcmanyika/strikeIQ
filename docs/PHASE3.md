@@ -31,6 +31,13 @@ Detail analysis now combines:
 
 Watchlist assessments remain quote-light to conserve rate limits.
 
+## Quotes
+
+- Prefer Polygon snapshot / last trade when the plan entitles it
+- Otherwise use latest delayed minute aggregate + previous close for % change
+- Free Stocks Basic: no snapshot; minute bars are delayed; not true real-time tape
+- Paid Starter+: 15-minute delayed snapshot; Advanced+: real-time
+
 ## Current gaps
 
 - `OPTIONS_DATA_API_KEY` empty → options enrichment skipped on analysis; dedicated options routes still fail clearly
