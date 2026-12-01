@@ -43,11 +43,8 @@ export function LandingPage() {
 
       <section className="mx-auto w-full max-w-5xl px-4 pt-8 pb-8 md:pt-12 md:pb-10">
         <div className="max-w-xl animate-in fade-in slide-in-from-bottom-2 duration-300">
-          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+          <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl md:text-[2.75rem] md:leading-[1.1]">
             StrikeIQ
-          </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl md:text-[2.75rem] md:leading-[1.1]">
-            Make smarter options trading decisions.
           </h1>
           <div className="mt-5 flex flex-wrap gap-2">
             <Button render={<Link href="/register" />}>
