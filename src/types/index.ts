@@ -125,14 +125,6 @@ export interface WatchlistItem {
   addedAt: string;
 }
 
-export interface MarketIndex {
-  symbol: string;
-  name: string;
-  price: number;
-  changePercent: number;
-  sentiment: "bullish" | "bearish" | "neutral";
-}
-
 export interface OptionContract {
   id: string;
   symbol: string;

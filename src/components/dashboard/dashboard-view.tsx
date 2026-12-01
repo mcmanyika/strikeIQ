@@ -14,11 +14,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useMarketOverview } from "@/hooks/use-market-overview";
 import { useWatchlistData } from "@/hooks/use-watchlist-data";
 import { getGreeting } from "@/lib/market-data/market-status";
-import { SignedText } from "@/components/shared/signed-text";
-import { formatCurrency, formatPercent } from "@/lib/utils/format";
 import { useAuthStore } from "@/stores/auth-store";
 import { useWatchlistStore } from "@/stores/watchlist-store";
 
@@ -31,7 +28,6 @@ export function DashboardView() {
   const { rows, bySymbol, loading, error } = useWatchlistData(symbols);
   const [sort, setSort] = useState<SortKey>("strength");
   const [greeting, setGreeting] = useState("Hello");
-  const { indices: overview, loading: overviewLoading } = useMarketOverview();
 
   useEffect(() => {
     const id = window.setTimeout(() => setGreeting(getGreeting()), 0);
@@ -92,38 +88,6 @@ export function DashboardView() {
           {greeting}
           {user?.displayName ? `, ${user.displayName.split(" ")[0]}` : ""}
         </h1>
-      </section>
-
-      <section>
-        <h2 className="mb-2 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
-          Market
-        </h2>
-        <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
-          {overviewLoading && overview.length === 0
-            ? Array.from({ length: 4 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="h-14 animate-pulse rounded-lg border border-border bg-card"
-                />
-              ))
-            : overview.map((idx) => (
-                <div
-                  key={idx.symbol}
-                  className="rounded-lg border border-border bg-card px-3 py-2"
-                >
-                  <p className="text-[11px] text-muted-foreground">{idx.name}</p>
-                  <p className="mt-0.5 text-sm font-semibold tabular-nums">
-                    {formatCurrency(idx.price, { compact: true })}
-                    <SignedText
-                      value={idx.changePercent}
-                      className="ml-1.5 text-[11px] font-normal"
-                    >
-                      {formatPercent(idx.changePercent)}
-                    </SignedText>
-                  </p>
-                </div>
-              ))}
-        </div>
       </section>
 
       <section>
